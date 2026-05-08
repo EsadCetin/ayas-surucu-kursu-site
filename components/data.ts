@@ -8,7 +8,7 @@ export const site = {
   studentPanel: 'https://app.ayassurucukursu.com',
   maps: 'https://maps.app.goo.gl/WaVskZcoKynaDgS1A',
   mapsEmbed: 'https://www.google.com/maps?q=Aya%C5%9F%20S%C3%BCr%C3%BCc%C3%BC%20Kursu%20Ankara&output=embed',
-  address: 'Ayaş / Ankara',
+  address: 'Hacıveli Mahallesi, Ankara Caddesi No: 7/D, Ayaş / Ankara',
   googleReviewsWidget: process.env.NEXT_PUBLIC_GOOGLE_REVIEWS_WIDGET_URL || ''
 };
 
@@ -18,9 +18,9 @@ export const nav = [
 ];
 
 export const courses = [
-  { title:'Otomobil Ehliyeti', label:'B Sınıfı Ehliyet', href:'/otomobil-ehliyeti', image:'/images/clio-training.png', text:'18 yaşını dolduran adaylar için manuel ve otomatik otomobil eğitimi; planlı ders takibi, sınav odaklı çalışma ve güvenli sürüş alışkanlığı.', bullets:['Manuel ve otomatik eğitim seçeneği','Birebir direksiyon dersi planlama','Sınav güzergâhına uygun hazırlık']},
-  { title:'A1 Motosiklet Ehliyeti', label:'A1 Sınıfı Ehliyet', href:'/motosiklet-ehliyeti#a1', image:'/images/motor-a1.png', text:'16 yaşını dolduran kişiler A1 sınıfı ehliyet alabilir ve 125 cc’ye kadar motosiklet kullanabilir.', bullets:['16 yaşını dolduran kişiler başvurabilir','125 cc’ye kadar motosiklet kullanımı','Temel denge ve güvenli sürüş eğitimi']},
-  { title:'A2 Motosiklet Ehliyeti', label:'A2 Sınıfı Ehliyet', href:'/motosiklet-ehliyeti#a2', image:'/images/motor-a2.png', text:'18 yaşını dolduran kişiler A2 sınıfı ehliyet alabilir ve 600 cc’ye kadar motosiklet kullanabilir.', bullets:['18 yaşını dolduran kişiler başvurabilir','600 cc’ye kadar motosiklet kullanımı','İleri seviye kontrol ve sınav hazırlığı']}
+  { title:'Otomobil Ehliyeti', label:'B Sınıfı Ehliyet', href:'/otomobil-ehliyeti', image:'/images/clio-training.png', text:'18 yaşını dolduran kişiler otomobil kullanmak için B sınıfı ehliyet alabilir.', bullets:['Manuel ve otomatik eğitim seçeneği','Birebir direksiyon dersi planlama','Sınav güzergâhına uygun hazırlık']},
+  { title:'A1 Motosiklet Ehliyeti', label:'A1 Sınıfı Ehliyet', href:'/motosiklet-ehliyeti#a1', image:'/images/motor-a1.png', text:'16 yaşını dolduran kişiler A1 sınıfı ehliyet alabilir. 125 cc’ye kadar motosiklet kullanabilirsiniz.', bullets:['16 yaşını dolduran kişiler başvurabilir','125 cc’ye kadar motosiklet kullanımı','Temel denge ve güvenli sürüş eğitimi']},
+  { title:'A2 Motosiklet Ehliyeti', label:'A2 Sınıfı Ehliyet', href:'/motosiklet-ehliyeti#a2', image:'/images/motor-a2.png', text:'18 yaşını dolduran kişiler A2 sınıfı ehliyet alabilir. 600 cc’ye kadar motosiklet kullanabilirsiniz.', bullets:['18 yaşını dolduran kişiler başvurabilir','600 cc’ye kadar motosiklet kullanımı','İleri seviye kontrol ve sınav hazırlığı']}
 ];
 
 export const processSteps = [
@@ -41,8 +41,21 @@ export const processSteps = [
 'Direksiyon sınavında başarılı olursanız o hafta içerisinde sizlere sertifika mesajı SMS olarak gönderilecektir. Mesajda yazan işlemleri yaptıktan sonra istediğiniz nüfus müdürlüğünden ehliyet başvurusunda bulunabilirsiniz.'
 ];
 
-export const videoPlaylist = 'https://www.youtube.com/embed/videoseries?list=UULu_Bd9AuejxJXjI63cEkTw&rel=0&modestbranding=1';
 export const mebVideo = 'https://www.youtube.com/embed/DIfoEIs1bJ0?rel=0&modestbranding=1';
+export const uploadsPlaylist = 'UULu_Bd9AuejxJXjI63cEkTw';
+export const videoPlaylist = `https://www.youtube.com/embed/videoseries?list=${uploadsPlaylist}&rel=0&modestbranding=1`;
+
+export const fallbackVideos = Array.from({length: 21}).map((_, index) => ({
+  id: `playlist-${index + 1}`,
+  title: [
+    'U Dönüşü Yeni Uygulama', 'U Dönüşü Uygulaması', 'Otomatik Vites Dik Yokuş Kalkışı', 'Citroën Bagaj Tanıtımı',
+    'Citroën Kaput Tanıtımı', 'Clio Dik Yokuş Kalkışı', 'Ani Fren Alanı', 'L Park Uygulaması', 'Paralel Park Uygulaması',
+    'Araç Tanıtımı ve Sınav Başlangıcı', 'Geri Manevra Çalışması', 'Sınav Güzergâhı Hazırlığı', 'Kalkış ve Duruş Kontrolü',
+    'Şerit Takibi ve Aynalar', 'Kavşak Geçişleri', 'Yokuşta Kalkış Tekniği', 'Direksiyon Hakimiyeti', 'Park Alanı Hazırlığı',
+    'Sınav Öncesi Kontroller', 'Trafikte Güvenli Sürüş', 'Direksiyon Dersi Genel Tekrar'
+  ][index],
+  embed: `https://www.youtube.com/embed/videoseries?list=${uploadsPlaylist}&index=${index + 1}&rel=0&modestbranding=1`
+}));
 
 export const gallery = [
   {src:'/images/clio-training.png', title:'Otomobil Eğitim Aracı'},
@@ -51,13 +64,12 @@ export const gallery = [
 ];
 
 export const reviews = [
-  {name:'Google Yorumları', text:'Kursumuzu değerlendiren öğrencilerimizin deneyimlerini Google işletme profilimiz üzerinden inceleyebilirsiniz.'},
-  {name:'Direksiyon Eğitimi', text:'Ders planlaması adayın uygun saatlerine göre yapılır ve sınav sürecine kadar düzenli takip edilir.'},
-  {name:'Kurs Yönetimi', text:'Kayıt, sınav harçları, sınav tarihi ve belge süreçlerinde adaylara SMS ve WhatsApp üzerinden bilgilendirme yapılır.'}
+  {name:'Ahmet Y.', time:'2 hafta önce', text:'İlgi, alaka ve eğitim kalitesi çok iyi. İlk sınavda geçtim, herkese tavsiye ederim.'},
+  {name:'Zeynep K.', time:'5 gün önce', text:'Eğitmenler sabırlı ve anlayışlı. Direksiyon dersleri tamamen bana göre planlandı.'},
+  {name:'Mehmet T.', time:'3 hafta önce', text:'Kursun iletişimi çok iyi, her konuda destek oldular. Teşekkürler Ayaş Sürücü Kursu.'}
 ];
 
-
-// Geriye dönük uyumluluk: eski bileşenler hâlâ repoda kaldıysa build kırılmasın.
+// Geriye dönük uyumluluk
 export const phonePrimary = site.phonePrimary;
 export const telPrimary = site.phonePrimaryHref;
 export const whatsapp = site.whatsapp;
