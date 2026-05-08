@@ -1,0 +1,3 @@
+import PageHero from '@/components/PageHero';import { gallery } from '@/components/data';import Image from 'next/image';
+export const metadata={title:'Galeri'};
+export default function Page(){return <main><PageHero title="Galeri" subtitle="Eğitim araçları ve kurs görselleri."/><section className="section bg-white"><div className="mx-auto grid max-w-7xl gap-7 px-4 md:grid-cols-3">{gallery.map(g=><div key={g.src} className="card-hover overflow-hidden rounded-3xl border bg-white shadow-sm"><div className="relative h-80"><Image src={g.src} alt={g.title} fill className="object-cover"/></div><div className="p-5"><h2 className="text-xl font-black">{g.title}</h2></div></div>)}</div></section></main>}

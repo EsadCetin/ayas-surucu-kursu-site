@@ -1,0 +1,3 @@
+import PageHero from '@/components/PageHero';import { processSteps } from '@/components/data';
+export const metadata={title:'Bilgilendirme'};
+export default function Page(){return <main><PageHero title="Ehliyet Alma Süreci" subtitle="Kayıttan sertifika aşamasına kadar izlemeniz gereken adımlar."/><section className="section bg-slate-50"><div className="mx-auto max-w-5xl px-4"><div className="space-y-4">{processSteps.map((s,i)=><div key={i} className="flex gap-5 rounded-3xl border bg-white p-5 shadow-sm"><div className="grid h-11 w-11 shrink-0 place-items-center rounded-2xl bg-navy font-black text-gold2">{i+1}</div><p className="leading-8 text-slate-700">{s}</p></div>)}</div></div></section></main>}
