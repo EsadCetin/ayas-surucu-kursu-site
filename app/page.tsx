@@ -23,7 +23,7 @@ export default function Home(){return <main>
             <Image src={c.image} alt={c.title} fill className="object-cover object-center transition duration-500 group-hover:scale-105"/>
             <div className="absolute inset-0 bg-[linear-gradient(90deg,#fff_0%,#fff_36%,rgba(255,255,255,.82)_48%,rgba(255,255,255,.18)_64%,rgba(255,255,255,0)_100%)]"/>
             <div className="relative z-10 flex h-full max-w-[50%] flex-col justify-between p-5 md:p-6">
-              <div><p className="text-xs font-black uppercase tracking-widest text-gold">{c.label}</p><h3 className="mt-3 text-2xl font-black leading-tight text-slate-950">{c.title}</h3><p className="mt-4 text-sm leading-7 text-slate-800">{c.text}</p></div>
+              <div><p className="text-xs font-black uppercase tracking-widest text-gold">{c.label}</p><h3 className="mt-3 text-2xl font-black leading-tight text-slate-950">{c.title}</h3></div>
               <span className="mt-4 inline-flex w-fit rounded-lg bg-navy px-4 py-3 text-sm font-black text-white">Detaylı Bilgi</span>
             </div>
           </Link>)}

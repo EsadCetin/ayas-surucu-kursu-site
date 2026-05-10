@@ -2,18 +2,19 @@ import Image from 'next/image';
 import Link from 'next/link';
 
 type Props = {
+  compact?: boolean;
   href?: string;
   className?: string;
 };
 
 export default function LogoMark({ href = '/', className = '' }: Props) {
   const mark = (
-    <div className={`relative flex h-[74px] w-[228px] items-center sm:h-[82px] sm:w-[252px] ${className}`}>
+    <div className={`relative flex h-[64px] w-[174px] items-center ${className}`}>
       <Image
-        src="/images/logo-header.png"
+        src="/images/logo-dark.png"
         alt="Ayaş Sürücü Kursu"
-        width={360}
-        height={250}
+        width={240}
+        height={160}
         priority
         className="h-full w-full object-contain"
       />
