@@ -7,7 +7,8 @@ export const site = {
   whatsapp: 'https://wa.me/905375046984',
   studentPanel: 'https://app.ayassurucukursu.com',
   maps: 'https://maps.app.goo.gl/WaVskZcoKynaDgS1A',
-  mapsEmbed: 'https://www.google.com/maps?q=Aya%C5%9F%20S%C3%BCr%C3%BCc%C3%BC%20Kursu%20Ankara&output=embed',
+  reviewWrite: 'https://search.google.com/local/writereview?placeid=ChIJ0w1m4dQG0xQRbHZ0I3bCYkY',
+  mapsEmbed: 'https://www.google.com/maps?q=Aya%C5%9F%20S%C3%BCr%C3%BCc%C3%BC%20Kursu%20Hac%C4%B1veli%20Ankara%20Caddesi%20No%207%20Aya%C5%9F&output=embed',
   address: 'Hacıveli Mahallesi, Ankara Caddesi No: 7/D, Ayaş / Ankara',
   googleReviewsWidget: process.env.NEXT_PUBLIC_GOOGLE_REVIEWS_WIDGET_URL || ''
 };
@@ -18,67 +19,62 @@ export const nav = [
 ];
 
 export const courses = [
-  { title:'Otomobil Ehliyeti', label:'B Sınıfı Ehliyet', href:'/otomobil-ehliyeti', image:'/images/clio-training.png', text:'B sınıfı ehliyet; otomobil ve hafif ticari araç kullanmak isteyen adaylar için temel sürücü belgesidir. Eğitimlerimiz adayın seviyesine göre planlanır, sınav parkuru ve trafikte güvenli kullanım odaklı ilerler.', bullets:['18 yaşını dolduran adaylar başvurabilir.','Manuel veya otomatik araç tercihiyle eğitim alınabilir.','Direksiyon dersleri adayın uygun gün ve saatlerine göre planlanır.','Sınav güzergâhı, park manevraları, yokuş kalkışı ve trafik kuralları uygulamalı olarak çalışılır.']},
-  { title:'B Otomatik Ehliyet', label:'B Sınıfı Otomatik', href:'/otomobil-ehliyeti#otomatik', image:'/images/clio-training.png', text:'Otomatik vites araç kullanmak isteyen adaylar için daha konforlu ve kolay öğrenilebilir bir eğitim süreci sunulur. Debriyaj ve vites geçişiyle uğraşmadan trafik hakimiyeti, direksiyon kontrolü ve sınav becerilerine odaklanılır.', bullets:['18 yaşını dolduran adaylar başvurabilir.','Otomatik vites araçla direksiyon eğitimi verilir.','Sınav otomatik araçla yapılır ve belge otomatik vites kullanımıyla sınırlıdır.','Şehir içi trafik, park, geri manevra ve sınav hazırlığı adım adım çalışılır.']},
-  { title:'A1 Motosiklet Ehliyeti', label:'A1 Sınıfı Ehliyet', href:'/motosiklet-ehliyeti#a1', image:'/images/motor-a1.png', text:'A1 sınıfı ehliyet, motosiklet kullanımına güvenli ve kontrollü başlangıç yapmak isteyen adaylar için uygundur. Denge, kalkış, duruş, dönüş ve temel motosiklet hakimiyeti uygulamalı olarak çalışılır.', bullets:['16 yaşını dolduran kişiler A1 sınıfı ehliyet alabilir.','125 cc’ye kadar motosiklet kullanılabilir.','Temel denge, düşük hız kontrolü ve güvenli sürüş alışkanlıkları kazandırılır.','Sınav parkuru ve trafikte dikkat edilmesi gereken noktalar uygulamalı öğretilir.']},
-  { title:'A2 Motosiklet Ehliyeti', label:'A2 Sınıfı Ehliyet', href:'/motosiklet-ehliyeti#a2', image:'/images/motor-a2.png', text:'A2 sınıfı ehliyet, daha güçlü motosikletleri kullanmak isteyen adaylar için hazırlanmış kapsamlı bir eğitim sürecidir. Adayın motosiklet üzerindeki kontrolü, frenleme, viraj ve sınav parkuru becerileri geliştirilir.', bullets:['18 yaşını dolduran kişiler A2 sınıfı ehliyet alabilir.','600 cc’ye kadar motosiklet kullanılabilir.','Daha güçlü motosikletlerde güvenli kontrol ve denge becerisi kazandırılır.','Sınav parkuru, frenleme, dönüş, kalkış ve duruş çalışmaları detaylı uygulanır.']}
+  { title:'Manuel Otomobil Ehliyeti', label:'B Sınıfı Manuel', href:'/otomobil-ehliyeti#manuel', image:'/images/clio-training.png', text:'B sınıfı manuel otomobil ehliyeti; manuel vites araç kullanmak ve ehliyetinde otomatik vites sınırlaması bulunmasını istemeyen adaylar için uygundur. Manuel tercih eden adaylar eğitimlerini manuel araçla alır ve direksiyon sınavına manuel araçla girer. Manuel kayıt yaptıran adayın sınav süreci manuel araç üzerinden yürütülür; tercihe göre otomatik araçla eğitim veya sınav yapılmaz.', bullets:['18 yaşını dolduran adaylar başvurabilir.','Eğitim manuel araçla yapılır, sınava manuel araçla girilir.','Debriyaj, vites geçişleri, yokuş kalkışı, park ve trafik akışı uygulamalı öğretilir.','Manuel B sınıfı belge, otomatik araç kullanımını da kapsar.']},
+  { title:'Otomatik Otomobil Ehliyeti', label:'B Sınıfı Otomatik', href:'/otomobil-ehliyeti#otomatik', image:'/images/clio-training.png', text:'B sınıfı otomatik otomobil ehliyeti; otomatik vites araç kullanmak isteyen adaylar için daha sade, konforlu ve pratik bir eğitim süreci sunar. Aday debriyaj ve manuel vites yönetimiyle uğraşmadan trafik güvenliği, direksiyon hâkimiyeti, park ve sınav becerilerine odaklanır. Bu belge otomatik vitesli araç kullanımıyla sınırlıdır.', bullets:['18 yaşını dolduran adaylar başvurabilir.','Eğitim ve sınav otomatik araçla yapılır.','Trafikte karar verme, şerit takibi, park, geri manevra ve sınav hazırlığı çalışılır.','Otomatik belgeyle manuel vites araç kullanılamaz.']},
+  { title:'A1 Motosiklet Ehliyeti', label:'A1 Sınıfı Ehliyet', href:'/motosiklet-ehliyeti#a1', image:'/images/motor-a1.png', text:'A1 sınıfı motosiklet ehliyeti, iki tekerli araç kullanımına güvenli ve kontrollü başlangıç yapmak isteyen adaylar için hazırlanır. Eğitimlerde denge, kalkış, duruş, düşük hız kontrolü, dönüş, frenleme ve sınav parkuru aşamalı şekilde çalışılır.', bullets:['16 yaşını dolduran kişiler A1 sınıfı ehliyet alabilir.','125 cc’ye kadar motosiklet kullanılabilir.','Temel motosiklet hâkimiyeti ve güvenli sürüş alışkanlıkları kazandırılır.','Sınav parkuru uygulamaları adayın seviyesine göre tekrarlanır.']},
+  { title:'A2 Motosiklet Ehliyeti', label:'A2 Sınıfı Ehliyet', href:'/motosiklet-ehliyeti#a2', image:'/images/motor-a2.png', text:'A2 sınıfı motosiklet ehliyeti, daha güçlü motosikletleri kullanmak isteyen adaylar için kapsamlı bir eğitim sürecidir. Eğitimlerde motosiklet kontrolü, frenleme, dönüş, viraj yaklaşımı, denge, sınav parkuru ve güvenli sürüş davranışları üzerinde durulur.', bullets:['18 yaşını dolduran kişiler A2 sınıfı ehliyet alabilir.','600 cc’ye kadar motosiklet kullanılabilir.','Güçlü motosikletlerde denge ve kontrol becerisi geliştirilir.','Sınav parkuru, frenleme, dönüş, kalkış ve duruş çalışmaları detaylı uygulanır.']}
 ];
 
 export const processSteps = [
-'İlk olarak kayıt işleminizin tamamlanması için gerekli belgeleri eksiksiz bir şekilde bizzat kendinizin kursumuza teslim etmesi gerekmektedir.',
-'Kayıt için her ayın 10’u son gündür. O günden sonra alınan kayıt bir sonraki ay sınava girecektir.',
-'Kayıt aşamasında ön bilgi olarak sizlere izlemeniz gereken süreç anlatılmaktadır.',
-'Teorik sınava çalışabilmeniz için sizlere SMS olarak bir platform gönderilecektir.',
-'Teorik sınava girebilmeniz için yatırmanız gereken 1.250₺ sınav harcının zamanı geldiğinde ödeme bilgisi sizlere SMS olarak gönderilecektir.',
-'Sınav harcını yatırdıktan sonra sınav tarihiniz belli olduğunda aynı gün size SMS olarak sınav tarihi ve saati, WhatsApp üzerinden ise sınav giriş belgesi gönderilecektir.',
-'Teorik sınav sonucunuz başarılı değil ise tekrar sınav harcı yatırmanız gerekmektedir. Bununla ilgili SMS sizlere gönderilecektir. Harcınızı yatırdıktan sonra sınav tarihiniz belli olacak ve tekrar sizlere bilgilendirmesi yapılacaktır.',
-'Teorik sınav sonucunuz başarılı ise sizlere direksiyon sınavına girebilmeniz için yatırmanız gereken 2.000₺ direksiyon sınav harcının ödeme bilgisi SMS olarak gönderilecektir ve yaklaşık 1 hafta içerisinde direksiyon dersleri ve direksiyon sınavı için bilgilendirilmek üzere kursumuz tarafından aranacaksınız.',
-'Direksiyon sınavına, teorik sınavda başarılı olduktan sonra MEB’in belirlediği tarihte gireceksiniz. Bu süreçte dersleriniz tamamlamış olacağız.',
-'Direksiyon dersleri tamamen sizin müsait olduğunuz günlerde ve uygun olduğunuz ders saatlerimizde yapılmaktadır. Ön bilgi olarak verdiğiniz tarihler dışına çıkmamaya özen göstermekteyiz.',
-'Derslerinizin başlayacağı tarih ve sınav tarihiniz netleştiği zaman sizlere bilgi verilecektir.',
-'Direksiyon dersleri başladıktan sonra aklınıza takılan bir soru olursa lütfen çekinmeden kurs yönetimine bunu dile getirin.',
-'Direksiyon sınavında başarısız olursanız yatırmanız gereken direksiyon sınavı harcı mesajı SMS olarak gelmektedir.',
-'Bir sonraki sınav tarihiniz belirlendiğinde sizlere sınav tarihi SMS olarak gelecektir ve sınavın olacağı hafta 1 kez daha direksiyon dersi alacaksınız. Eğer ücretli ek ders talebiniz olursa kursumuza sınavdan sonraki 3 gün içerisinde haber vermeniz gerekmektedir.',
-'Direksiyon sınavında başarılı olursanız o hafta içerisinde sizlere sertifika mesajı SMS olarak gönderilecektir. Mesajda yazan işlemleri yaptıktan sonra istediğiniz nüfus müdürlüğünden ehliyet başvurusunda bulunabilirsiniz.'
+'Kayıt işleminizin tamamlanması için gerekli belgeleri eksiksiz şekilde bizzat kursumuza teslim etmeniz gerekir.',
+'Kayıt için her ayın 10’u son gündür. Bu tarihten sonra alınan kayıtlar bir sonraki ayın sınav sürecine dahil edilir.',
+'Kayıt aşamasında izlemeniz gereken süreç hakkında ön bilgilendirme yapılır.',
+'Teorik sınava çalışabilmeniz için kullanacağınız platform bilgisi SMS olarak gönderilir.',
+'Teorik sınava girebilmek için yatırılması gereken 1.250₺ sınav harcıyla ilgili ödeme bilgisi zamanı geldiğinde SMS olarak paylaşılır.',
+'Sınav harcı yatırıldıktan sonra sınav tarihiniz belli olduğunda aynı gün SMS ile sınav tarihi ve saati, WhatsApp üzerinden ise sınav giriş belgesi gönderilir.',
+'Teorik sınav sonucunuz başarılı değilse tekrar sınav harcı yatırmanız gerekir. Harç yatırıldıktan sonra yeni sınav tarihiniz belirlenir ve bilgilendirme yapılır.',
+'Teorik sınav sonucunuz başarılıysa direksiyon sınavına girebilmek için yatırılması gereken 2.000₺ direksiyon sınav harcı ödeme bilgisi SMS olarak gönderilir. Yaklaşık bir hafta içinde direksiyon dersleri ve direksiyon sınavı için kursumuz tarafından aranırsınız.',
+'Direksiyon sınavına teorik sınavda başarılı olduktan sonra MEB’in belirlediği tarihte girersiniz. Bu süreçte direksiyon dersleriniz tamamlanmış olur.',
+'Direksiyon dersleri sizin müsait olduğunuz günlerde ve uygun ders saatlerimizde planlanır. Ön bilgi olarak verdiğiniz tarihler dışına çıkmamaya özen gösterilir.',
+'Derslerinizin başlayacağı tarih ve sınav tarihiniz netleştiğinde size bilgi verilir.',
+'Direksiyon dersleri başladıktan sonra aklınıza takılan bir soru olursa kurs yönetimine çekinmeden iletebilirsiniz.',
+'Direksiyon sınavında başarısız olursanız yatırmanız gereken direksiyon sınav harcı bilgisi SMS olarak gönderilir.',
+'Bir sonraki sınav tarihiniz belirlendiğinde SMS ile bilgilendirilirsiniz ve sınav haftasında bir kez daha direksiyon dersi alırsınız. Ücretli ek ders talebiniz olursa sınavdan sonraki 3 gün içinde kursumuza haber vermeniz gerekir.',
+'Direksiyon sınavında başarılı olursanız aynı hafta içinde sertifika mesajı SMS olarak gönderilir. Mesajda yazan işlemleri tamamladıktan sonra istediğiniz nüfus müdürlüğünden ehliyet başvurusu yapabilirsiniz.'
 ];
 
 export const mebVideo = 'https://www.youtube.com/embed/DIfoEIs1bJ0?rel=0&modestbranding=1';
 export const uploadsPlaylist = 'UULu_Bd9AuejxJXjI63cEkTw';
-export const videoPlaylist = `https://www.youtube.com/embed/videoseries?list=${uploadsPlaylist}&rel=0&modestbranding=1`;
+export const channelEmbed = `https://www.youtube.com/embed/videoseries?list=${uploadsPlaylist}&rel=0&modestbranding=1`;
 
-// YouTube arama sonuçlarında doğrulanabilen doğrudan video/shorts ID'leri direkt embed edildi.
-// Kanalın kalan eğitimleri aynı uploads oynatıcısı üzerinden site içinde oynatılır; dış siteye yönlendirme yapmaz.
+// Arama sonuçlarında doğrulanan @zeynephocaa içerikleri doğrudan embed edildi.
+// Kanalın tüm yüklemeleri ayrıca doğru kanalın uploads oynatıcısı ile sayfa içinde gösterilir.
 export const fallbackVideos = [
   { id:'6XTRld0EGlM', title:'U Dönüşü Yeni Uygulama', embed:'https://www.youtube.com/embed/6XTRld0EGlM?rel=0&modestbranding=1' },
   { id:'kPF0B8noY74', title:'U Dönüşü Uygulaması', embed:'https://www.youtube.com/embed/kPF0B8noY74?rel=0&modestbranding=1' },
-  { id:'CjW9W0d-BpQ', title:'Otomatik Vites Dik Yokuş Kalkışı', embed:'https://www.youtube.com/embed/CjW9W0d-BpQ?rel=0&modestbranding=1' },
+  { id:'O4wQW0_APPg', title:'Otomatik Vites Dik Yokuş Kalkışı', embed:'https://www.youtube.com/embed/O4wQW0_APPg?rel=0&modestbranding=1' },
   { id:'lamdXu7ZVlY', title:'Citroën Kaput Tanıtımı', embed:'https://www.youtube.com/embed/lamdXu7ZVlY?rel=0&modestbranding=1' },
-  { id:'pl-5', title:'Citroën Bagaj Tanıtımı', embed:`https://www.youtube.com/embed/videoseries?list=${uploadsPlaylist}&index=5&rel=0&modestbranding=1` },
-  { id:'pl-6', title:'Clio Dik Yokuş Kalkışı', embed:`https://www.youtube.com/embed/videoseries?list=${uploadsPlaylist}&index=6&rel=0&modestbranding=1` },
-  { id:'pl-7', title:'Ani Fren Alanı', embed:`https://www.youtube.com/embed/videoseries?list=${uploadsPlaylist}&index=7&rel=0&modestbranding=1` },
-  { id:'pl-8', title:'L Park Hatalı Giriş Düzeltme', embed:`https://www.youtube.com/embed/videoseries?list=${uploadsPlaylist}&index=8&rel=0&modestbranding=1` },
-  { id:'pl-9', title:'L Park Uygulaması', embed:`https://www.youtube.com/embed/videoseries?list=${uploadsPlaylist}&index=9&rel=0&modestbranding=1` },
-  { id:'pl-10', title:'Paralel Park Uygulaması', embed:`https://www.youtube.com/embed/videoseries?list=${uploadsPlaylist}&index=10&rel=0&modestbranding=1` },
-  { id:'pl-11', title:'Araç Tanıtımı ve Sınav Başlangıcı', embed:`https://www.youtube.com/embed/videoseries?list=${uploadsPlaylist}&index=11&rel=0&modestbranding=1` },
-  { id:'pl-12', title:'Geri Manevra Çalışması', embed:`https://www.youtube.com/embed/videoseries?list=${uploadsPlaylist}&index=12&rel=0&modestbranding=1` },
-  { id:'pl-13', title:'Sınav Güzergâhı Hazırlığı', embed:`https://www.youtube.com/embed/videoseries?list=${uploadsPlaylist}&index=13&rel=0&modestbranding=1` },
-  { id:'pl-14', title:'Kalkış ve Duruş Kontrolü', embed:`https://www.youtube.com/embed/videoseries?list=${uploadsPlaylist}&index=14&rel=0&modestbranding=1` },
-  { id:'pl-15', title:'Şerit Takibi ve Aynalar', embed:`https://www.youtube.com/embed/videoseries?list=${uploadsPlaylist}&index=15&rel=0&modestbranding=1` },
-  { id:'pl-16', title:'Kavşak Geçişleri', embed:`https://www.youtube.com/embed/videoseries?list=${uploadsPlaylist}&index=16&rel=0&modestbranding=1` },
-  { id:'pl-17', title:'Yokuşta Kalkış Tekniği', embed:`https://www.youtube.com/embed/videoseries?list=${uploadsPlaylist}&index=17&rel=0&modestbranding=1` },
-  { id:'pl-18', title:'Direksiyon Hakimiyeti', embed:`https://www.youtube.com/embed/videoseries?list=${uploadsPlaylist}&index=18&rel=0&modestbranding=1` },
-  { id:'pl-19', title:'Park Alanı Hazırlığı', embed:`https://www.youtube.com/embed/videoseries?list=${uploadsPlaylist}&index=19&rel=0&modestbranding=1` },
-  { id:'pl-20', title:'Sınav Öncesi Kontroller', embed:`https://www.youtube.com/embed/videoseries?list=${uploadsPlaylist}&index=20&rel=0&modestbranding=1` },
-  { id:'pl-21', title:'Trafikte Güvenli Sürüş', embed:`https://www.youtube.com/embed/videoseries?list=${uploadsPlaylist}&index=21&rel=0&modestbranding=1` }
 ];
 
 export const faq = [
   {q:'Kayıt için son gün ne zaman?', a:'Her ayın 10’u kayıt için son gündür. Bu tarihten sonra yapılan kayıtlar bir sonraki ayın sınav sürecine dahil edilir.'},
-  {q:'B sınıfı ehliyet için yaş şartı nedir?', a:'B sınıfı otomobil ehliyeti için 18 yaşını doldurmuş olmak gerekir.'},
-  {q:'A1 ve A2 motosiklet ehliyeti yaş şartları nedir?', a:'A1 sınıfı için 16 yaşını, A2 sınıfı için 18 yaşını doldurmuş olmak gerekir.'},
-  {q:'Direksiyon dersleri nasıl planlanır?', a:'Dersler adayın uygun olduğu gün ve saatlere göre planlanır. Sınav tarihi netleştiğinde ders programı adayla paylaşılır.'},
-  {q:'Teorik sınavdan kalırsam ne olur?', a:'Tekrar sınav harcı yatırılır. Harç yatırıldıktan sonra yeni sınav tarihi belirlenir ve aday SMS ile bilgilendirilir.'},
-  {q:'Direksiyon sınavından kalırsam tekrar ders alabilir miyim?', a:'Bir sonraki sınav haftasında bir direksiyon dersi daha planlanır. Ek ders talebi varsa sınavdan sonraki 3 gün içinde kursa bilgi verilmelidir.'}
+  {q:'Kayıt için belgeleri kim teslim etmelidir?', a:'Kayıt işleminin tamamlanması için gerekli belgelerin eksiksiz şekilde aday tarafından bizzat kursa teslim edilmesi gerekir.'},
+  {q:'Kayıt sırasında süreç anlatılıyor mu?', a:'Evet. Kayıt aşamasında teorik sınav, direksiyon dersleri, sınav harçları ve takip edilecek süreç hakkında ön bilgilendirme yapılır.'},
+  {q:'Teorik sınava nasıl çalışacağım?', a:'Teorik sınava çalışabilmeniz için kullanılacak platform bilgisi SMS olarak gönderilir.'},
+  {q:'Teorik sınav harcı ne zaman ödenir?', a:'Teorik sınava girebilmek için yatırılması gereken sınav harcıyla ilgili ödeme bilgisi zamanı geldiğinde SMS olarak paylaşılır.'},
+  {q:'Sınav giriş belgesi nasıl gönderilir?', a:'Sınav tarihiniz belli olduğunda sınav tarihi ve saati SMS ile, sınav giriş belgesi ise WhatsApp üzerinden gönderilir.'},
+  {q:'Teorik sınavdan başarısız olursam ne olur?', a:'Tekrar sınav harcı yatırmanız gerekir. Harç yatırıldıktan sonra yeni sınav tarihi belirlenir ve bilgilendirme yapılır.'},
+  {q:'Teorik sınavı geçince ne olur?', a:'Direksiyon sınav harcı ödeme bilgisi SMS olarak gönderilir. Yaklaşık bir hafta içinde direksiyon dersleri ve direksiyon sınavı için kurs tarafından aranırsınız.'},
+  {q:'Direksiyon dersleri nasıl planlanır?', a:'Dersler adayın uygun olduğu günler ve kursun uygun ders saatleri dikkate alınarak planlanır.'},
+  {q:'Ders tarihi ve sınav tarihi ne zaman belli olur?', a:'Derslerinizin başlayacağı tarih ve direksiyon sınav tarihiniz netleştiğinde size bilgi verilir.'},
+  {q:'Direksiyon derslerinde soru sorabilir miyim?', a:'Evet. Dersler başladıktan sonra aklınıza takılan her soruyu kurs yönetimine veya eğitmeninize iletebilirsiniz.'},
+  {q:'Direksiyon sınavından başarısız olursam ne olur?', a:'Yeniden sınava girebilmeniz için direksiyon sınav harcı bilgisi SMS olarak gönderilir. Bir sonraki sınav haftasında bir direksiyon dersi daha planlanır.'},
+  {q:'Ek direksiyon dersi alabilir miyim?', a:'Evet. Ücretli ek ders talebiniz varsa sınavdan sonraki 3 gün içinde kursa haber vermeniz gerekir.'},
+  {q:'Sınavı geçince ehliyetimi nasıl alırım?', a:'Direksiyon sınavında başarılı olursanız aynı hafta içinde sertifika mesajı SMS olarak gönderilir. Mesajdaki işlemleri tamamladıktan sonra nüfus müdürlüğünden ehliyet başvurusu yapabilirsiniz.'},
+  {q:'B sınıfı manuel ehliyette sınava hangi araçla girilir?', a:'Manuel otomobil ehliyeti seçen adaylar manuel araçla eğitim alır ve direksiyon sınavına manuel araçla girer. Tercihe göre otomatik araçla sınava girilmez.'},
+  {q:'Otomatik otomobil ehliyeti manuel araç kullanmayı sağlar mı?', a:'Hayır. Otomatik otomobil ehliyeti otomatik vitesli araç kullanımıyla sınırlıdır. Manuel vites araç kullanmak isteyen adayın manuel eğitim ve sınav sürecini tamamlaması gerekir.'},
+  {q:'A1 motosiklet ehliyeti için yaş ve motor sınırı nedir?', a:'A1 sınıfı için 16 yaşını doldurmuş olmak gerekir. A1 ile 125 cc’ye kadar motosiklet kullanılabilir.'},
+  {q:'A2 motosiklet ehliyeti için yaş ve motor sınırı nedir?', a:'A2 sınıfı için 18 yaşını doldurmuş olmak gerekir. A2 ile 600 cc’ye kadar motosiklet kullanılabilir.'}
 ];
 
 export const gallery = [

@@ -1,9 +1,10 @@
 'use client';
 import { useState } from 'react';
-import { fallbackVideos, mebVideo, videoPlaylist } from './data';
+import { channelEmbed, fallbackVideos, mebVideo } from './data';
 
 export default function VideoGrid(){
-  const [active, setActive] = useState(fallbackVideos[0]);
+  const all = [{id:'channel-all', title:'@zeynephocaa Kanal Video Listesi', embed:channelEmbed}, ...fallbackVideos];
+  const [active, setActive] = useState(all[0]);
   return <section className="section bg-white">
     <div className="mx-auto max-w-7xl px-4">
       <div className="mb-10 grid gap-8 lg:grid-cols-[.88fr_1.12fr] lg:items-center">
@@ -18,16 +19,14 @@ export default function VideoGrid(){
         <div className="mb-8 flex flex-col justify-between gap-5 md:flex-row md:items-end">
           <div>
             <p className="eyebrow">Video Arşivi</p>
-            <h2 className="text-3xl font-black text-white md:text-5xl">Direksiyon eğitimi videoları</h2>
-            <p className="mt-4 max-w-3xl leading-8 text-white/75">Direksiyon sınavına hazırlık, park uygulamaları, yokuş kalkışı ve araç tanıtımı gibi eğitim içeriklerini bu sayfadan izleyebilirsiniz.</p>
+            <h2 className="text-3xl font-black text-white md:text-5xl">Direksiyon Eğitimi Videoları</h2>
           </div>
         </div>
-        <div className="video-frame mb-8"><iframe src={active.embed || videoPlaylist} title={active.title} allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share" allowFullScreen/></div>
+        <div className="video-frame mb-8"><iframe src={active.embed} title={active.title} allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share" allowFullScreen/></div>
         <div className="grid gap-4 md:grid-cols-2 xl:grid-cols-3">
-          {fallbackVideos.map((v)=><button key={v.id} onClick={()=>setActive(v)} className={`rounded-2xl border p-5 text-left transition ${active.id===v.id?'border-gold bg-gold text-navy':'border-white/10 bg-white/8 text-white hover:border-gold/60 hover:bg-white/12'}`}>
+          {all.map((v)=><button key={v.id} onClick={()=>setActive(v)} className={`rounded-2xl border p-5 text-left transition ${active.id===v.id?'border-gold bg-gold text-navy':'border-white/10 bg-white/8 text-white hover:border-gold/60 hover:bg-white/12'}`}>
             <span className="mb-3 inline-flex h-9 w-9 items-center justify-center rounded-full bg-white/15 text-sm font-black">▶</span>
             <h3 className="text-base font-black leading-snug">{v.title}</h3>
-            <p className="mt-2 text-sm opacity-75">Site içinde oynat</p>
           </button>)}
         </div>
       </div>
