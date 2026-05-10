@@ -11,7 +11,7 @@ export default function Home(){return <main>
       <div className="mx-auto grid max-w-[1700px] gap-7 px-6 md:grid-cols-2 xl:grid-cols-4">
         <Feature icon={<UsersIcon />} title="Uzman Eğitmen Kadrosu" text="Deneyimli ve sertifikalı eğitmenler ile kaliteli eğitim."/>
         <Feature icon={<CalendarIcon />} title="Esnek Ders Saatleri" text="Size uygun gün ve saatlerde ders planlama imkanı."/>
-        <Feature icon={<MapIcon />} title="Modern Eğitim Araçları" text="Güncel ve bakımlı araçlarımız ile güvenli eğitim."/>
+        <Feature icon={<MapIcon />} title="100% Müşteri Memnuniyeti" text="Müşterilerimizin memnuniyeti bizim için en önemli önceliktedir."/>
         <Feature icon={<ShieldIcon />} title="Yüksek Başarı Oranı" text="Öğrencilerimizin başarı oranı bizim gururumuz."/>
       </div>
     </section>

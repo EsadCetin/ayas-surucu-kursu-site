@@ -7,7 +7,7 @@ export const site = {
   whatsapp: 'https://wa.me/905375046984',
   studentPanel: 'https://app.ayassurucukursu.com',
   maps: 'https://maps.app.goo.gl/WaVskZcoKynaDgS1A',
-  reviewWrite: 'https://search.google.com/local/writereview?placeid=ChIJ0w1m4dQG0xQRbHZ0I3bCYkY',
+  reviewWrite: 'https://g.page/r/CX1vdkMuiG-_EAE/review',
   mapsEmbed: 'https://www.google.com/maps?q=Aya%C5%9F%20S%C3%BCr%C3%BCc%C3%BC%20Kursu%20Hac%C4%B1veli%20Ankara%20Caddesi%20No%207%20Aya%C5%9F&output=embed',
   address: 'Hacıveli Mahallesi, Ankara Caddesi No: 7/D, Ayaş / Ankara',
   googleReviewsWidget: process.env.NEXT_PUBLIC_GOOGLE_REVIEWS_WIDGET_URL || ''
