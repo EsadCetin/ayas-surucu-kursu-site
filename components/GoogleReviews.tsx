@@ -1,29 +1,32 @@
+'use client';
+
+import Script from 'next/script';
 import { site } from './data';
 
 export default function GoogleReviews(){
   return <section className="bg-[#f8fafc] py-10" id="yorumlar">
     <div className="mx-auto max-w-[1500px] px-5">
-      <div className="mb-6 text-center">
+      <div className="mb-7 text-center">
+        <p className="eyebrow-dark">Öğrenci Değerlendirmeleri</p>
         <h2 className="text-3xl font-black text-slate-950 md:text-4xl">Google Yorumlarımız</h2>
         <div className="gold-line mx-auto mt-3" />
-        <p className="mx-auto mt-4 max-w-2xl leading-7 text-slate-600">Bu alanda sahte veya temsili yorum gösterilmez. Google işletme profilindeki gerçek yorumları görüntüleyebilir, dilerseniz yeni yorum bırakabilirsiniz.</p>
+        <p className="mx-auto mt-4 max-w-3xl leading-7 text-slate-600">Kursumuz hakkında yapılan gerçek Google değerlendirmelerini aşağıdan inceleyebilir, dilerseniz kendi deneyiminizi de paylaşabilirsiniz.</p>
       </div>
-      <div className="grid gap-6 lg:grid-cols-[.85fr_1.15fr]">
-        <div className="rounded-2xl border border-slate-200 bg-white p-7 shadow-[0_10px_35px_rgba(15,23,42,.08)]">
-          <div className="flex items-start gap-4">
-            <div className="grid h-14 w-14 shrink-0 place-items-center rounded-2xl bg-white shadow-md"><span className="text-4xl font-black text-[#4285F4]">G</span></div>
-            <div>
-              <h3 className="text-2xl font-black text-slate-950">Gerçek Google İşletme Yorumları</h3>
-              <p className="mt-3 text-sm leading-7 text-slate-600">Google yorumları doğrudan Google işletme profilinden kontrol edilir. Widget bağlantısı eklenirse yorumlar bu bölümde canlı olarak görünür.</p>
-              <div className="mt-5 flex flex-wrap gap-3">
-                <a href={site.maps} target="_blank" className="inline-flex rounded-xl bg-navy px-5 py-3 text-sm font-black text-white transition hover:bg-[#082947]">Yorumları Google’da Gör</a>
-                <a href={site.reviewWrite} target="_blank" className="inline-flex rounded-xl border border-gold bg-white px-5 py-3 text-sm font-black text-navy transition hover:bg-gold">Google Yorumu Yaz</a>
-              </div>
-            </div>
+      <div className="rounded-[2rem] border border-slate-200 bg-white p-4 shadow-[0_18px_50px_rgba(15,23,42,.10)] md:p-7">
+        <div className="mb-6 flex flex-col gap-4 rounded-3xl bg-gradient-to-r from-[#061724] to-[#082947] p-5 text-white md:flex-row md:items-center md:justify-between md:p-6">
+          <div>
+            <h3 className="text-2xl font-black">Gerçek Google işletme yorumları</h3>
+            <p className="mt-2 text-sm leading-6 text-white/80">Bu bölüm Elfsight Google Reviews widget’ı ile Google işletme yorumlarınızı canlı gösterir.</p>
+          </div>
+          <div className="flex flex-wrap gap-3">
+            <a href={site.maps} target="_blank" rel="noreferrer" className="rounded-xl border border-white/25 px-5 py-3 text-sm font-black text-white transition hover:bg-white hover:text-navy">Google’da Gör</a>
+            <a href={site.reviewWrite} target="_blank" rel="noreferrer" className="rounded-xl bg-gold px-5 py-3 text-sm font-black text-navy transition hover:bg-gold2">Yorum Yap</a>
           </div>
         </div>
-        {site.googleReviewsWidget ? <iframe title="Google yorumları" src={site.googleReviewsWidget} className="min-h-[520px] w-full rounded-2xl border border-slate-200 bg-white shadow-[0_10px_35px_rgba(15,23,42,.08)]" /> :
-        <iframe title="Ayaş Sürücü Kursu Google profili" src={site.mapsEmbed} className="min-h-[520px] w-full rounded-2xl border border-slate-200 bg-white shadow-[0_10px_35px_rgba(15,23,42,.08)]" loading="lazy" />}
+        <Script src="https://static.elfsight.com/platform/platform.js" strategy="afterInteractive" />
+        <div className="min-h-[430px] overflow-hidden rounded-2xl bg-white">
+          <div className="elfsight-app-f2c7097c-668c-4a4b-8b4f-acded5820663" data-elfsight-app-lazy />
+        </div>
       </div>
     </div>
   </section>

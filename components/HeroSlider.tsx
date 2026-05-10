@@ -18,18 +18,18 @@ export default function HeroSlider(){
   const prev=()=>setActive((x)=>(x-1+slides.length)%slides.length);
   return <section className="relative overflow-hidden bg-navy pt-[78px]">
     <div className="absolute inset-0 top-[78px]">
-      {slides.map((s,i)=><Image key={s.src} src={s.src} alt="Ayaş Sürücü Kursu eğitim görseli" fill priority={i===0} className={`object-cover object-[72%_center] transition-all duration-700 ${i===active?'opacity-100 scale-100':'opacity-0 scale-105'}`}/>) }
-      <div className="absolute inset-0 bg-[linear-gradient(90deg,rgba(4,17,31,.99)_0%,rgba(4,17,31,.94)_28%,rgba(4,17,31,.55)_50%,rgba(4,17,31,.16)_70%,rgba(4,17,31,.04)_100%)]"/>
+      {slides.map((s,i)=><Image key={s.src} src={s.src} alt="Ayaş Sürücü Kursu eğitim görseli" fill priority={i===0} className={`object-contain object-[82%_center] p-4 md:p-8 transition-all duration-700 ${i===active?'opacity-100 scale-100':'opacity-0 scale-105'}`}/>) }
+      <div className="absolute inset-0 bg-[linear-gradient(90deg,rgba(4,17,31,.99)_0%,rgba(4,17,31,.92)_30%,rgba(4,17,31,.46)_53%,rgba(4,17,31,.08)_76%,rgba(4,17,31,.02)_100%)]"/>
       <div className="absolute inset-x-0 bottom-0 h-28 bg-gradient-to-t from-navy/55 to-transparent"/>
     </div>
     <button onClick={prev} className="absolute left-4 top-1/2 z-10 hidden -translate-y-1/2 rounded-full bg-black/20 px-3 py-2 text-4xl leading-none text-white/90 backdrop-blur transition hover:bg-black/40 md:block" aria-label="Önceki görsel">‹</button>
     <button onClick={next} className="absolute right-4 top-1/2 z-10 hidden -translate-y-1/2 rounded-full bg-black/20 px-3 py-2 text-4xl leading-none text-white/90 backdrop-blur transition hover:bg-black/40 md:block" aria-label="Sonraki görsel">›</button>
-    <div className="relative mx-auto flex min-h-[562px] max-w-[1600px] items-center px-6 xl:px-11">
+    <div className="relative mx-auto flex min-h-[520px] max-w-[1600px] items-center px-5 md:min-h-[562px] md:px-6 xl:px-11">
       <div className="reveal max-w-[580px] py-14">
-        <h1 className="text-5xl font-black leading-[1.07] tracking-tight text-white md:text-7xl">{slide.title}<br/><span className="text-gold2">{slide.highlight}</span></h1>
-        <p className="mt-6 max-w-[450px] text-xl font-medium leading-8 text-white/95">{slide.text}</p>
+        <h1 className="text-4xl font-black leading-[1.08] tracking-tight text-white sm:text-5xl md:text-7xl">{slide.title}<br/><span className="text-gold2">{slide.highlight}</span></h1>
+        <p className="mt-5 max-w-[450px] text-base font-medium leading-7 text-white/95 md:mt-6 md:text-xl md:leading-8">{slide.text}</p>
         <div className="mt-8 flex flex-wrap gap-4"><a href={site.whatsapp} className="btn-gold gap-2">Kayıt Ol</a><Link href="/iletisim" className="btn-outline-white">İletişime Geç</Link></div>
-        <div className="mt-12 grid max-w-[560px] grid-cols-3 gap-6 text-white">
+        <div className="mt-10 grid max-w-[560px] grid-cols-1 gap-4 text-white sm:grid-cols-3 md:mt-12 md:gap-6">
           <Stat icon={<UsersIcon />} value="25+" text="Yıllık Deneyim"/>
           <Stat icon={<GradIcon />} value="Binlerce" text="Başarılı Öğrenci"/>
           <Stat icon={<ShieldIcon />} value="Güvenli" text="Eğitim Anlayışı"/>

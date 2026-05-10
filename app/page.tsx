@@ -18,11 +18,11 @@ export default function Home(){return <main>
     <section className="bg-slate-50 py-8 md:py-12">
       <div className="mx-auto max-w-[1500px] px-6">
         <div className="mb-8 text-center"><h2 className="text-3xl font-black tracking-tight text-slate-950 md:text-4xl">Ehliyet Kurslarımız</h2><div className="gold-line mx-auto mt-3"/></div>
-        <div className="grid gap-6 lg:grid-cols-4">
-          {courses.map((c)=><Link key={c.title} href={c.href} className="group relative min-h-[360px] overflow-hidden rounded-2xl border border-slate-200 bg-white shadow-[0_10px_35px_rgba(15,23,42,.09)] transition duration-300 hover:-translate-y-1 hover:shadow-[0_24px_55px_rgba(15,23,42,.16)]">
-            <Image src={c.image} alt={c.title} fill className="object-cover object-[76%_center] transition duration-500 group-hover:scale-105"/>
-            <div className="absolute inset-0 bg-[linear-gradient(90deg,#fff_0%,#fff_36%,rgba(255,255,255,.86)_50%,rgba(255,255,255,.18)_73%,rgba(255,255,255,0)_100%)]"/>
-            <div className="relative z-10 flex h-full max-w-[56%] flex-col justify-between p-5 md:p-6">
+        <div className="grid gap-6 md:grid-cols-2 xl:grid-cols-4">
+          {courses.map((c)=><Link key={c.title} href={c.href} className="group relative min-h-[390px] overflow-hidden rounded-2xl border border-slate-200 bg-white shadow-[0_10px_35px_rgba(15,23,42,.09)] transition duration-300 hover:-translate-y-1 hover:shadow-[0_24px_55px_rgba(15,23,42,.16)]">
+            <Image src={c.image} alt={c.title} fill className="object-contain object-[90%_center] p-2 transition duration-500 group-hover:scale-105"/>
+            <div className="absolute inset-0 bg-[linear-gradient(90deg,#fff_0%,#fff_42%,rgba(255,255,255,.72)_56%,rgba(255,255,255,.14)_78%,rgba(255,255,255,0)_100%)]"/>
+            <div className="relative z-10 flex h-full max-w-[58%] flex-col justify-between p-5 md:p-6">
               <div><p className="text-xs font-black uppercase tracking-widest text-gold">{c.label}</p><h3 className="mt-3 text-2xl font-black leading-tight text-slate-950">{c.title}</h3><p className="mt-4 max-h-32 overflow-hidden text-sm leading-7 text-slate-800">{c.text}</p></div>
               <span className="mt-4 inline-flex w-fit rounded-lg bg-navy px-4 py-3 text-sm font-black text-white">Detaylı Bilgi</span>
             </div>
