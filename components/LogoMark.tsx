@@ -9,14 +9,14 @@ type Props = {
 
 export default function LogoMark({ href = '/', className = '' }: Props) {
   const mark = (
-    <div className={`relative flex h-[58px] w-[150px] items-center ${className}`}>
+    <div className={`relative flex h-[64px] w-[174px] items-center ${className}`}>
       <Image
         src="/images/logo-dark.png"
         alt="Ayaş Sürücü Kursu"
-        width={139}
-        height={54}
+        width={240}
+        height={160}
         priority
-        className="h-auto w-full object-contain"
+        className="h-full w-full object-contain"
       />
     </div>
   );
