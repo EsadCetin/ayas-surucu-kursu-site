@@ -5,7 +5,7 @@ import { useEffect, useState, type ReactNode } from 'react';
 import { site } from './data';
 
 const slides = [
-  { src:'/images/hero-clio.png', title:'Güvenli Sürüş,', highlight:'Güvenli Gelecek', text:"1999 yılından bu yana Ayaş'ta binlerce sürücü adayına kaliteli ve güvenilir eğitim sunuyoruz." },
+  { src:'/images/hero-clio.png', title:'Güvenli Sürüş,', highlight:'Güvenli Gelecek', text:"1999 yılından bu yana Ayaş'ta binlerce sürücü adayına kaliteli ve güvenilir eğitim sunuyoruz. Önceliğimiz memnuniyetiniz." },
   { src:'/images/hero-a1.png', title:'Temel Eğitim,', highlight:'Güvenli Sürüş', text:'A1 motosiklet eğitimlerinde denge, kalkış, duruş ve sınav parkuru uygulamaları adayın seviyesine göre çalışılır.' },
   { src:'/images/hero-a2.png', title:'Güçlü Hazırlık,', highlight:'Bilinçli Sürüş', text:'A2 motosiklet eğitimlerinde daha güçlü motosikletlerde hâkimiyet, frenleme ve güvenli sürüş davranışları geliştirilir.' }
 ];
