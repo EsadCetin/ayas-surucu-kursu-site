@@ -14,9 +14,9 @@ export default function Header(){
   const pathname = usePathname();
   const isActive = (href:string) => href === '/' ? pathname === '/' : pathname === href || pathname.startsWith(`${href}/`);
   return <header className="fixed top-0 z-50 w-full border-b border-gold/70 bg-[#061724]/96 shadow-[0_10px_30px_rgba(0,0,0,.25)] backdrop-blur-xl">
-    <div className="mx-auto flex h-[78px] max-w-[1600px] items-center justify-between px-4 xl:px-10">
+    <div className="mx-auto flex h-[92px] max-w-[1680px] items-center justify-between px-4 xl:px-10">
       <LogoMark />
-      <nav className="hidden items-center gap-7 text-[15px] font-extrabold text-white lg:flex">
+      <nav className="hidden items-center gap-6 text-[15px] font-extrabold text-white lg:flex">
         {nav.map(([t,h])=>{
           const active = isActive(h);
           return <Link key={h} href={h} className={`navlink ${active ? 'navlink-active text-gold2' : 'text-white hover:text-gold2'} transition`}>{t}</Link>
