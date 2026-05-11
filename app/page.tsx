@@ -64,7 +64,7 @@ export default function Home() {
       </section>
 
       <section className="bg-slate-50 pb-10">
-        <div className="mx-auto max-w-[1700px] px-6">
+        <div className="mx-auto max-w-[1000px] px-6">
           <div className="rounded-2xl border border-slate-200 bg-white p-6 shadow-[0_10px_35px_rgba(15,23,42,.08)]">
             <h3 className="text-xl font-black text-slate-950">
               Direksiyon Sınavı Animasyonu
