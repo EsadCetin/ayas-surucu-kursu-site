@@ -15,13 +15,13 @@ export default function Home() {
           <Feature
             icon={<BookIcon />}
             title="E-sınav Uygulaması"
-            text="İstediğiniz yerden E-sınava çalışma imkanı"
+            text="İstediğiniz yerden e-sınava çalışma imkanı"
             href={site.eSinavApp}
           />
           <Feature
             icon={<PhoneIcon />}
             title="Süreç Takip Uygulaması"
-            text="Ehliyet Alma Sürecini Takip Edebileceğiniz Uygulama"
+            text="Öğrencilerimizin Ehliyet Alma Sürecini Takip Edebileceği Mobil Uygulama"
             href={site.studentPanel}
           />
           <Feature icon={<UsersIcon />} title="Uzman Eğitmen Kadrosu" text="Deneyimli ve sertifikalı eğitmenler ile kaliteli eğitim." />
@@ -124,7 +124,7 @@ function Feature({ icon, title, text, href }: { icon: ReactNode; title: string; 
   const content = (
     <>
       <div className="text-gold2">{icon}</div>
-      <div>
+      <div className="min-w-0">
         <b className="text-base font-black">{title}</b>
         <p className="mt-1 text-sm font-medium leading-5 text-white/85">{text}</p>
       </div>
@@ -137,14 +137,23 @@ function Feature({ icon, title, text, href }: { icon: ReactNode; title: string; 
         href={href}
         target="_blank"
         rel="noopener noreferrer"
-        className="flex items-center gap-4 rounded-2xl transition duration-300 hover:-translate-y-0.5 hover:bg-white/5"
+        className="group relative flex min-h-[118px] items-center gap-4 rounded-2xl border border-gold/70 bg-white/10 p-4 shadow-[0_12px_32px_rgba(0,0,0,.18)] ring-1 ring-white/10 transition duration-300 hover:-translate-y-1 hover:border-gold2 hover:bg-white/15 hover:shadow-[0_18px_42px_rgba(0,0,0,.25)] focus:outline-none focus:ring-2 focus:ring-gold2"
+        aria-label={`${title} sayfasını aç`}
       >
-        {content}
+        <span className="absolute right-3 top-3 rounded-full bg-gold px-3 py-1 text-[10px] font-black uppercase tracking-wider text-navy shadow-[0_8px_18px_rgba(0,0,0,.22)] transition duration-300 group-hover:bg-gold2">
+          Tıkla Aç
+        </span>
+        <div className="flex items-center gap-4 pr-8">
+          {content}
+        </div>
+        <span className="absolute bottom-3 right-3 flex h-8 w-8 items-center justify-center rounded-full border border-white/20 bg-white/10 text-gold2 transition duration-300 group-hover:translate-x-1 group-hover:bg-white/20" aria-hidden="true">
+          <ArrowRightIcon />
+        </span>
       </Link>
     );
   }
 
-  return <div className="flex items-center gap-4">{content}</div>;
+  return <div className="flex min-h-[118px] items-center gap-4 p-4">{content}</div>;
 }
 
 function UsersIcon() {
@@ -200,6 +209,15 @@ function BookIcon() {
       <path d="M4 4.5A2.5 2.5 0 0 1 6.5 2H20v20H6.5A2.5 2.5 0 0 1 4 19.5z" />
       <path d="M8 6h8" />
       <path d="M8 10h6" />
+    </svg>
+  );
+}
+
+function ArrowRightIcon() {
+  return (
+    <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2.4" strokeLinecap="round" strokeLinejoin="round">
+      <path d="M5 12h14" />
+      <path d="m12 5 7 7-7 7" />
     </svg>
   );
 }
