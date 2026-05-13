@@ -15,7 +15,7 @@ export default function Home() {
           <Feature
             icon={<BookIcon />}
             title="E-sınav Uygulaması"
-            text="istediğiniz yerden e-sınava çalışma imkanı"
+            text="İstediğiniz yerden E-sınava çalışma imkanı"
             href={site.eSinavApp}
           />
           <Feature
