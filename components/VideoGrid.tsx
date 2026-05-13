@@ -1,25 +1,44 @@
-import { fallbackVideos, mebVideo } from './data';
+import { fallbackVideos, mebVideo, motorcycleExamVideo } from './data';
 
 export default function VideoGrid() {
   return (
     <section className="section bg-white">
       <div className="mx-auto max-w-7xl px-4">
-        <div className="mb-10 grid gap-8 lg:grid-cols-[.88fr_1.12fr] lg:items-center">
-          <div>
+        <div className="mb-10">
+          <div className="mx-auto max-w-4xl text-center">
             <p className="eyebrow-dark">Direksiyon Sınavı Animasyonu</p>
             <h2 className="title-dark">Güncel sınav işleyişini önceden görün.</h2>
             <p className="mt-4 leading-8 text-slate-600">
               T.C. Milli Eğitim Bakanlığı Özel Öğretim Kurumları Genel Müdürlüğü tarafından hazırlanan 2025 yılı itibari ile yürürlüğe giren güncel direksiyon sınavına ait animasyonu buradan izleyerek direksiyon sınavının işleyişi hakkında bilgi sahibi olabilirsiniz.
             </p>
           </div>
-          <div className="video-frame">
-            <iframe
-              src={mebVideo}
-              title="MEB Direksiyon Sınavı Animasyonu"
-              loading="lazy"
-              allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share"
-              allowFullScreen
-            />
+
+          <div className="mt-7 grid gap-5 md:grid-cols-2">
+            <div>
+              <div className="video-frame rounded-xl">
+                <iframe
+                  src={mebVideo}
+                  title="Otomobil Direksiyon Sınavı Animasyonu"
+                  loading="lazy"
+                  allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share"
+                  allowFullScreen
+                />
+              </div>
+              <p className="mt-3 text-center text-sm font-black text-slate-900">Otomobil için</p>
+            </div>
+
+            <div>
+              <div className="video-frame rounded-xl">
+                <iframe
+                  src={motorcycleExamVideo}
+                  title="Motosiklet Direksiyon Sınavı Animasyonu"
+                  loading="lazy"
+                  allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share"
+                  allowFullScreen
+                />
+              </div>
+              <p className="mt-3 text-center text-sm font-black text-slate-900">Motosiklet için</p>
+            </div>
           </div>
         </div>
 

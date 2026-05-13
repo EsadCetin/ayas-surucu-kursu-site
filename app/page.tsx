@@ -3,7 +3,7 @@ import Link from 'next/link';
 import type { ReactNode } from 'react';
 import HeroSlider from '@/components/HeroSlider';
 import GoogleReviews from '@/components/GoogleReviews';
-import { homeCourses, mebVideo } from '@/components/data';
+import { homeCourses, mebVideo, motorcycleExamVideo, site } from '@/components/data';
 
 export default function Home() {
   return (
@@ -11,7 +11,19 @@ export default function Home() {
       <HeroSlider />
 
       <section className="bg-gradient-to-r from-[#061724] via-[#082947] to-[#061724] py-7 text-white shadow-[0_12px_35px_rgba(2,8,23,.18)]">
-        <div className="mx-auto grid max-w-[1700px] gap-7 px-6 md:grid-cols-2 xl:grid-cols-4">
+        <div className="mx-auto grid max-w-[1700px] gap-7 px-6 md:grid-cols-2 lg:grid-cols-3 2xl:grid-cols-6">
+          <Feature
+            icon={<BookIcon />}
+            title="E-sınav Uygulaması"
+            text="istediğiniz yerden e-sınava çalışma imkanı"
+            href={site.eSinavApp}
+          />
+          <Feature
+            icon={<PhoneIcon />}
+            title="Süreç Takip Uygulaması"
+            text="Ehliyet Alma Sürecini Takip Edebileceğiniz Uygulama"
+            href={site.studentPanel}
+          />
           <Feature icon={<UsersIcon />} title="Uzman Eğitmen Kadrosu" text="Deneyimli ve sertifikalı eğitmenler ile kaliteli eğitim." />
           <Feature icon={<CalendarIcon />} title="Esnek Ders Saatleri" text="Size uygun gün ve saatlerde ders planlama imkanı." />
           <Feature icon={<MapIcon />} title="100% Müşteri Memnuniyeti" text="Müşterilerimizin memnuniyeti bizim için en önemli önceliktedir." />
@@ -64,7 +76,7 @@ export default function Home() {
       </section>
 
       <section className="bg-slate-50 pb-10">
-        <div className="mx-auto max-w-[1000px] px-6">
+        <div className="mx-auto max-w-[1300px] px-6">
           <div className="rounded-2xl border border-slate-200 bg-white p-6 shadow-[0_10px_35px_rgba(15,23,42,.08)]">
             <h3 className="text-xl font-black text-slate-950">
               Direksiyon Sınavı Animasyonu
@@ -72,8 +84,32 @@ export default function Home() {
             <p className="mt-3 text-sm leading-7 text-slate-700">
               2025 yılı itibari ile yürürlüğe giren güncel direksiyon sınavı animasyonunu izleyerek sınavın işleyişi hakkında bilgi sahibi olabilirsiniz.
             </p>
-            <div className="video-frame mt-5 rounded-xl">
-              <iframe src={mebVideo} title="Direksiyon Sınavı Animasyonu" allowFullScreen />
+            <div className="mt-5 grid gap-5 lg:grid-cols-2">
+              <div>
+                <div className="video-frame rounded-xl">
+                  <iframe
+                    src={mebVideo}
+                    title="Otomobil Direksiyon Sınavı Animasyonu"
+                    loading="lazy"
+                    allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share"
+                    allowFullScreen
+                  />
+                </div>
+                <p className="mt-3 text-center text-sm font-black text-slate-900">Otomobil için</p>
+              </div>
+
+              <div>
+                <div className="video-frame rounded-xl">
+                  <iframe
+                    src={motorcycleExamVideo}
+                    title="Motosiklet Direksiyon Sınavı Animasyonu"
+                    loading="lazy"
+                    allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share"
+                    allowFullScreen
+                  />
+                </div>
+                <p className="mt-3 text-center text-sm font-black text-slate-900">Motosiklet için</p>
+              </div>
             </div>
           </div>
         </div>
@@ -84,16 +120,31 @@ export default function Home() {
   );
 }
 
-function Feature({ icon, title, text }: { icon: ReactNode; title: string; text: string }) {
-  return (
-    <div className="flex items-center gap-4">
+function Feature({ icon, title, text, href }: { icon: ReactNode; title: string; text: string; href?: string }) {
+  const content = (
+    <>
       <div className="text-gold2">{icon}</div>
       <div>
         <b className="text-base font-black">{title}</b>
         <p className="mt-1 text-sm font-medium leading-5 text-white/85">{text}</p>
       </div>
-    </div>
+    </>
   );
+
+  if (href) {
+    return (
+      <Link
+        href={href}
+        target="_blank"
+        rel="noopener noreferrer"
+        className="flex items-center gap-4 rounded-2xl transition duration-300 hover:-translate-y-0.5 hover:bg-white/5"
+      >
+        {content}
+      </Link>
+    );
+  }
+
+  return <div className="flex items-center gap-4">{content}</div>;
 }
 
 function UsersIcon() {
@@ -131,6 +182,24 @@ function MapIcon() {
     <svg width="38" height="38" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.8" strokeLinecap="round" strokeLinejoin="round">
       <path d="M20 10c0 6-8 12-8 12S4 16 4 10a8 8 0 1 1 16 0Z" />
       <circle cx="12" cy="10" r="3" />
+    </svg>
+  );
+}
+function PhoneIcon() {
+  return (
+    <svg width="38" height="38" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.8" strokeLinecap="round" strokeLinejoin="round">
+      <rect width="12" height="20" x="6" y="2" rx="2" />
+      <path d="M12 18h.01" />
+    </svg>
+  );
+}
+function BookIcon() {
+  return (
+    <svg width="38" height="38" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.8" strokeLinecap="round" strokeLinejoin="round">
+      <path d="M4 19.5A2.5 2.5 0 0 1 6.5 17H20" />
+      <path d="M4 4.5A2.5 2.5 0 0 1 6.5 2H20v20H6.5A2.5 2.5 0 0 1 4 19.5z" />
+      <path d="M8 6h8" />
+      <path d="M8 10h6" />
     </svg>
   );
 }

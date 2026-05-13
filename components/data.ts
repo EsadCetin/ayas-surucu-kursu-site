@@ -6,6 +6,7 @@ export const site = {
   phoneSecondaryHref: 'tel:+905305402914',
   whatsapp: 'https://wa.me/905375046984',
   studentPanel: 'https://app.ayassurucukursu.com',
+  eSinavApp: 'https://www.esinavyap.com/esinav',
   maps: 'https://maps.app.goo.gl/WaVskZcoKynaDgS1A',
   reviewWrite: 'https://g.page/r/CX1vdkMuiG-_EAE/review',
   mapsEmbed: 'https://www.google.com/maps?q=Aya%C5%9F%20S%C3%BCr%C3%BCc%C3%BC%20Kursu%20Hac%C4%B1veli%20Ankara%20Caddesi%20No%207%20Aya%C5%9F&output=embed',
@@ -50,6 +51,7 @@ export const processSteps = [
 ];
 
 export const mebVideo = 'https://www.youtube.com/embed/DIfoEIs1bJ0?rel=0&modestbranding=1';
+export const motorcycleExamVideo = 'https://www.youtube.com/embed/l5TR6jCAc9U?rel=0&modestbranding=1';
 export const fallbackVideos = [
   { id:'EOi2l7b8LT0', title:'Güzergâh Çalışması - Sanayi Kavşağı', embed:'https://www.youtube.com/embed/EOi2l7b8LT0?rel=0&modestbranding=1' },
   { id:'rsN9hd0bhUQ', title:'Güzergâh Çalışması - Zafer Kavşağı', embed:'https://www.youtube.com/embed/rsN9hd0bhUQ?rel=0&modestbranding=1' },
