@@ -15,7 +15,7 @@ export default function Home() {
           <Feature
             icon={<BookIcon />}
             title="E-sınav Uygulaması"
-            text="İstediğiniz yerden e-sınava çalışma imkanı"
+            text="İstediğiniz yerden E-sınava çalışma imkanı"
             href={site.eSinavApp}
           />
           <Feature
@@ -137,23 +137,20 @@ function Feature({ icon, title, text, href }: { icon: ReactNode; title: string; 
         href={href}
         target="_blank"
         rel="noopener noreferrer"
-        className="group relative flex min-h-[118px] items-center gap-4 rounded-2xl border border-gold/70 bg-white/10 p-4 shadow-[0_12px_32px_rgba(0,0,0,.18)] ring-1 ring-white/10 transition duration-300 hover:-translate-y-1 hover:border-gold2 hover:bg-white/15 hover:shadow-[0_18px_42px_rgba(0,0,0,.25)] focus:outline-none focus:ring-2 focus:ring-gold2"
+        className="group relative flex min-h-[92px] items-center rounded-xl border border-gold/35 bg-white/[0.055] px-3 py-3 ring-1 ring-gold/10 transition duration-200 hover:-translate-y-0.5 hover:border-gold2/75 hover:bg-white/[0.09] focus:outline-none focus:ring-2 focus:ring-gold2/70 md:min-h-[104px]"
         aria-label={`${title} sayfasını aç`}
       >
-        <span className="absolute right-3 top-3 rounded-full bg-gold px-3 py-1 text-[10px] font-black uppercase tracking-wider text-navy shadow-[0_8px_18px_rgba(0,0,0,.22)] transition duration-300 group-hover:bg-gold2">
-          Tıkla Aç
+        <span className="absolute right-2.5 top-2 rounded-full border border-gold/30 bg-gold/10 px-2 py-0.5 text-[9px] font-black uppercase tracking-wide text-gold2 transition duration-200 group-hover:border-gold2/70 group-hover:bg-gold/15">
+          Aç ↗
         </span>
-        <div className="flex items-center gap-4 pr-8">
+        <div className="flex items-center gap-3 pr-7 [&_svg]:h-7 [&_svg]:w-7 md:[&_svg]:h-8 md:[&_svg]:w-8">
           {content}
         </div>
-        <span className="absolute bottom-3 right-3 flex h-8 w-8 items-center justify-center rounded-full border border-white/20 bg-white/10 text-gold2 transition duration-300 group-hover:translate-x-1 group-hover:bg-white/20" aria-hidden="true">
-          <ArrowRightIcon />
-        </span>
       </Link>
     );
   }
 
-  return <div className="flex min-h-[118px] items-center gap-4 p-4">{content}</div>;
+  return <div className="flex min-h-[92px] items-center gap-4 p-3 md:min-h-[104px] md:p-4">{content}</div>;
 }
 
 function UsersIcon() {
