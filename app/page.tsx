@@ -11,7 +11,7 @@ export default function Home() {
       <HeroSlider />
 
       <section className="bg-gradient-to-r from-[#061724] via-[#082947] to-[#061724] py-7 text-white shadow-[0_12px_35px_rgba(2,8,23,.18)]">
-        <div className="mx-auto grid max-w-[1700px] gap-7 px-6 md:grid-cols-2 lg:grid-cols-3 2xl:grid-cols-6">
+        <div className="mx-auto grid max-w-[1700px] gap-3 px-6 md:grid-cols-2 lg:grid-cols-3 2xl:grid-cols-5">
           <Feature
             icon={<BookIcon />}
             title="E-sınav Uygulaması"
@@ -26,7 +26,7 @@ export default function Home() {
           />
           <Feature icon={<UsersIcon />} title="Uzman Eğitmen Kadrosu" text="Deneyimli ve sertifikalı eğitmenler ile kaliteli eğitim." />
           <Feature icon={<CalendarIcon />} title="Esnek Ders Saatleri" text="Size uygun gün ve saatlerde ders planlama imkanı." />
-          <Feature icon={<MapIcon />} title="100% Müşteri Memnuniyeti" text="Müşterilerimizin memnuniyeti bizim için en önemli önceliktedir." />
+    
           <Feature icon={<ShieldIcon />} title="Yüksek Başarı Oranı" text="Öğrencilerimizin başarı oranı bizim gururumuz." />
         </div>
       </section>

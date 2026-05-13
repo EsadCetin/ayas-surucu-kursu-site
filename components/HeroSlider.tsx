@@ -5,7 +5,7 @@ import { useEffect, useState, type ReactNode } from 'react';
 import { site } from './data';
 
 const slides = [
-  { src:'/images/hero-clio.png', title:'Güvenli Sürüş,', highlight:'Güvenli Gelecek', text:"1999 yılından bu yana Ayaş'ta binlerce sürücü adayına kaliteli ve güvenilir eğitim sunuyoruz. Önceliğimiz memnuniyetiniz." },
+  { src:'/images/hero-clio.png', title:'Kaliteli Eğitim,', highlight:'Yüksek Başarı', text:"1999 yılından bu yana Ayaş'ta binlerce sürücü adayına kaliteli ve güvenilir eğitim sunuyoruz. Önceliğimiz memnuniyetiniz." },
   { src:'/images/hero-a1.png', title:'Temel Eğitim,', highlight:'Güvenli Sürüş', text:'A1 motosiklet eğitimlerinde denge, kalkış, duruş ve sınav parkuru uygulamaları adayın seviyesine göre çalışılır.' },
   { src:'/images/hero-a2.png', title:'Güçlü Hazırlık,', highlight:'Bilinçli Sürüş', text:'A2 motosiklet eğitimlerinde daha güçlü motosikletlerde hâkimiyet, frenleme ve güvenli sürüş davranışları geliştirilir.' }
 ];
@@ -32,7 +32,7 @@ export default function HeroSlider(){
         <div className="mt-7 grid max-w-[560px] grid-cols-3 gap-2 text-white md:mt-12 md:gap-6">
           <Stat icon={<UsersIcon />} value="25+" text="Yıllık Deneyim"/>
           <Stat icon={<GradIcon />} value="15 Bin+" text="Başarılı Öğrenci"/>
-          <Stat icon={<ShieldIcon />} value="Güvenli" text="Eğitim Anlayışı"/>
+          <Stat icon={<ShieldIcon />} value="100%" text="Müşteri Memnuniyeti"/>
         </div>
       </div>
     </div>
