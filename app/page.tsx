@@ -21,7 +21,7 @@ export default function Home() {
           <Feature
             icon={<PhoneIcon />}
             title="Süreç Takip Uygulaması"
-            text="Öğrencilerimizin Ehliyet Alma Sürecini Takip Edebileceği Mobil Uygulama"
+            text="Ehliyet Alma Sürecini Takip Edebileceğiniz Mobil Uygulama"
             href={site.studentPanel}
           />
           <Feature icon={<UsersIcon />} title="Uzman Eğitmen Kadrosu" text="Deneyimli ve sertifikalı eğitmenler ile kaliteli eğitim." />
