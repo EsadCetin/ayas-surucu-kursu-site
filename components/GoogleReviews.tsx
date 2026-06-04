@@ -248,7 +248,7 @@ export default function GoogleReviews() {
 
                   <div className="mb-3 text-base tracking-[2px] text-[#fbbc05]" aria-label="5 yıldız">★★★★★</div>
                   <p className="line-clamp-7 flex-1 text-sm leading-6 text-slate-700">{review.text}</p>
-                  <span className="mt-5 text-sm font-black text-[#1a73e8] transition group-hover:text-navy">Google Maps’te görüntüle</span>
+                  
                 </a>
               ))}
             </div>
