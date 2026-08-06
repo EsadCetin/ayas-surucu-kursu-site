@@ -8,39 +8,259 @@ type Review = {
 
 const googleReviews: Review[] = [
   {
-    name: 'Sinem TİMURTAŞ',
+    name: 'portakal çiçeği',
+    date: 'bir gün önce',
+    text: '5 yıldızı sonuna kadar hak ediyor. Özellikle Mehmet Bey’in ilgisi ve her konuda yardımcı olması süreci çok kolaylaştırdı. Ne zaman bir sorum olsa hemen dönüş yapıldı. Direksiyon dersleri gayet güzel geçti. İlk sınavda geçmemde büyük emekleri var. Çok teşekkür ederim'
+  },
+  {
+    name: 'Fahriye Nur Öztaş',
+    date: 'bir gün önce',
+    text: 'Hocaların yardımıyla çok güzel bir ders süreci geçirdim hatalarımı kolayca görmeme geri düzeltmeme çok yardımcı oldular herşey için çok teşekkür ederim'
+  },
+  {
+    name: 'Gülden nisa Uskut',
+    date: 'bir gün önce',
+    text: 'Kurşun sistemi videoları ve anlatım hocası gayet kaliteli hocaydi sistemde sağlamdı Ayrıca eğitmenleride güler yüzlü ve arabayı en iyi şekilde kullanılabilmesi için …'
+  },
+  {
+    name: 'Bahar Pınar',
+    date: '3 gün önce',
+    text: 'İlk başta Zeynep hocam olmak üzere diğer hocalarımıza teşekkür ederim. Hepsi çok ilgililerdi, tercih etmeniz gereken bir kurs'
+  },
+  {
+    name: 'İrem Dinçsoy',
+    date: '3 gün önce',
+    text: 'Fiyat değerlendirmesi Mükemmel fiyat…'
+  },
+  {
+    name: 'Ayşe Kartal',
+    date: '5 gün önce',
+    text: 'Direksiyon sınavımı başarıyla geçmenin mutluluğunu yaşıyorum. Bu süreçte bilgi, sabır ve güler yüzüyle her zaman yanımda olan çok kıymetli eğitmenim Leyla Hocam’a gönülden teşekkür ediyorum. Emeğiniz ve desteğiniz …'
+  },
+  {
+    name: 'mustafa inan',
+    date: '2 hafta önce',
+    text: 'aldigim egitimden memnun kaldim hocalarimin ilgi ve alakasi guzeldi her konuda yardimci oldular zeynep hocama ve diger tum hocalarima sevgiler ve tesekkurler cok memnun kaldim tavsiye ederim'
+  },
+  {
+    name: 'Havva Çalışkan',
+    date: '2 hafta önce',
+    text: 'Zeynep hocam sayesinde ehliyetimi tek seferde aldım. emeklerimden dolayı zeynep hocama ayaş sürücü kursuna çok teşekkür ederim. iyi ki ayaş sürücü kursunu tercih etmişim'
+  },
+  {
+    name: 'Ahmet KILIÇ',
+    date: '2 hafta önce',
+    text: 'Hocalarımın emeğine sağlık teşekkür ediyorum'
+  },
+  {
+    name: 'Yusuf Bera YAZAROĞLU',
+    date: '2 hafta önce',
+    text: 'Gercekten surec hizli ilerledi haziranda kaydoldum temmuzun sonunda ehliyetimi aldim Zeynep Hocama tesekkurler'
+  },
+  {
+    name: 'Sevinç',
+    date: '2 hafta önce',
+    text: 'Çok memnun kaldım Rümeysa hoca ile çalıştım ve ilk sınavımda kazandım ilgisi,sabrı ve desteği için teşekkür ediyorum.'
+  },
+  {
+    name: 'Zehra Erkek',
+    date: '2 hafta önce',
+    text: 'İlginize alakanıza teşekkürler, çok memnun kaldım emeğinize sağlık Fiyat değerlendirmesi…'
+  },
+  {
+    name: 'Mehmet Ünal Atasoy',
+    date: 'bir ay önce',
+    text: 'Başta emeği geçen Mehmet abi ve Leyla hocama çok teşekkür ederim direksiyon sınavımı tekte geçtim.'
+  },
+  {
+    name: 'Nejla Erginer',
+    date: 'bir ay önce düzenlendi',
+    text: 'Ayaş sürücü kursuna ve hocalarına özellikle Zeynep hocamın ilgi ve sabrı güler yüzü için çok teşekkür ederim .Ben ilkte gectim sınavımı darısı isteyen bütün arkadaşlara ve Herkese öneriyorum iyiki Ayaş sürücü kursu diyorum'
+  },
+  {
+    name: 'Zeynep Uz',
+    date: 'bir ay önce',
+    text: 'Öncelikle zor bir sürecin sonunda sınavımı geçtim. Allah isteyen herkese nasip etsin ve şimdiden başarılar dilerim.​"Sürücü koltuğundaki korkularımı yenmemi sağlayan ve bana inanan Zeynep Hocam, iyi ki varsınız!" Ayrıca Mehmet beye de çok …'
+  },
+  {
+    name: 'Aykut AYAN',
+    date: 'bir ay önce',
+    text: 'Sayın Ayaş Sürücü Kursuna : Kayıt sürecinden sınav gününe kadar, her aşamada çok yardımcı oldular. Ders …'
+  },
+  {
+    name: 'Berat Bayındır',
+    date: 'bir ay önce',
+    text: 'Rümeysa hocamla hem çok verimli hemde eğlenceli bi şekilde derslerimizi tamamladık ve bugün ehliyet sınavımdan geçtim Rümeysa hocama çok teşekkür ediyorum'
+  },
+  {
+    name: 'Özge BAYSAL',
+    date: 'bir ay önce düzenlendi',
+    text: 'Ayaş sürücü kursu İyikii sizi tercih etmişim diyorum tek sefer de aldım ehliyetimi İyikii Rümeysa hocam her şey için teşekkür ederim herkese tavsiye ediyorum 🫠 …'
+  },
+  {
+    name: 'tuba Baysal',
+    date: 'bir ay önce',
+    text: 'Kursumun ilk günüden son gününe kadar bana bir abla sıcaklığı ile yaklaşan güzel hocam Zeynep hocama öncelikle sevgilerimi iletiyorum 2. Girişim de aldım ehliyetimi ama her derste aynı samimiyet aynı güveni hissettim iyiki tercihimi Ayaş …'
+  },
+  {
+    name: 'Mukaddes Feyza Bozkurt',
+    date: 'bir ay önce',
+    text: 'Ayaş sürücü kursuna çok teşekkür ederim ilgisi alakası hocaları hakeza çok memnun kaldım mutlaka tavsiye ederim 🥰❤️ …'
+  },
+  {
+    name: 'Bilal Mirac ASLAN',
+    date: 'bir ay önce',
+    text: 'Öncelikle kurstan çok mumnun kaldım Hocalar olsun kursun sahibi olsun herkes çok ilgiliydi aldığım dersler gayet yeterliydi İki sınavıda tekte geçtim.'
+  },
+  {
+    name: 'Emine Öztürk',
+    date: 'bir ay önce',
+    text: 'Ayaş Sürücü kursuna tavsiye üzeri gittim gerçekten muhteşem bir ekip özellikle Zeynep hocam bir muhteşem ötesi kendisinin üzerimde emeği ve hakkı çok kendisine çok teşekkür ederim Ayaş Sürücü kursunu herkese tavsiye ediyorum'
+  },
+  {
+    name: 'Tugce Glc',
+    date: 'bir ay önce',
+    text: 'Merhabalarr kendinizi güvenebileceginiz bir sürücü kursuna teslim etmek isterseniz gözünüz kapalı ayaş sürücü kursuna teslim edebilirsiniz benm hocam leyle hoca ama ayırt etmeden diğer hocalarınıda öneririm zeynep hoca olsun rümeysa hoca …'
+  },
+  {
+    name: 'Mehtap Mehtap',
+    date: '2 ay önce',
+    text: 'Rümeysa hocam sabrınız, anlayışınız ve desteğiniz için sonsuz teşekkür ederim. Yorumları okuyup ayaş sürücü kursunu tercih edecekler tüm hocalar çok iyi ama rümeysa hocam bir başka aşırı cana yakın, samimi ve çok ilgili yanında kendinizi …'
+  },
+  {
+    name: 'EmRe AtMaCa',
+    date: '2 ay önce',
+    text: 'B ve A2 ehliyetimi buradan sorunsuz bir şekilde aldım ve kesinlikle de tavsiye ediyorum'
+  },
+  {
+    name: 'Emir Salçın',
+    date: '2 ay önce',
+    text: 'Ayaş sürücü kursundan herkes gibi bende memnun kaldım özellikle Rümeysa hocama emeklerinden sabrından ve engin bilgilerinden dolayı çok teşekkür ediyorum kesinlikle herkese tavsiye ederim 5 yıldız değil 10 yıldız olsa verirdim herkese emeklerinden dolayı teşekkürlerimi iletiyorum😊 …'
+  },
+  {
+    name: 'sudegül ödem',
     date: '3 ay önce',
-    text: 'Direksiyon derslerim Zeynep Hoca ile çok rahat geçti. Sabırlı ve motive edici anlatımıyla kendime güvenmemi sağladı. Kurs sürecinden genel olarak memnun kaldım, emeği geçen herkese teşekkür ederimm. İyi ki Ayaş Sürücü Kurusu, İyiki Zeynep Hocam🤍 …'
+    text: 'İlk araba sürüşümdü ve tek seferde ehliyet almama sebep olan Zeynep hocama ve süper bi disiplinle derslere devam eden diğer kurs hocalarıma çok teşekkür ederim'
+  },
+  {
+    name: 'Fatma Pehlivanoğlu',
+    date: '3 ay önce',
+    text: 'Başta Zeynep hoca olmak üzere bütün güler yüzlü hocalarıma teşekkürler emeğinize sağlık muhteşem siniz Ayaş sürücü kursu.🧿🤩 …'
+  },
+  {
+    name: 'Gafur ziya Coşkun',
+    date: '3 ay önce',
+    text: 'Harikaa bir sürücü kursu. En basta bana ders veren zeynep hocam olmak üzere herkes çok güler yüzlü iyiki ayaş sürücü kursundan ders aldım'
+  },
+  {
+    name: 'Görkem Tuzel',
+    date: '3 ay önce',
+    text: 'Rümeysa hocam sayesinde ehliyetimi kolay şekilde almama yardımcı oldu, teşekkür ederim☺️'
+  },
+  {
+    name: 'Enes Tarım',
+    date: '3 ay önce',
+    text: 'Başta Leyla hocam olmak üzere herkese teşekkürler.'
+  },
+  {
+    name: 'Zehra Nur Aytaç',
+    date: '3 ay önce',
+    text: 'Leyla hocama çok tesekkür ederim. Beni motive edip, desteklediği için her şeyi en ince ayrıntısına kadar öğretip, derslerde sabırlı ve anlayıslı olduğu için tesekkür ederim.🫶🏽 Sayesinde direksiyon sınavımı tekte geçtim. Ayaş sürücü kursanada ayriyetten tesekkür ederim. …'
+  },
+  {
+    name: 'Gülcan Aytaç',
+    date: '3 ay önce',
+    text: 'Ayaş sürücü kursunu tavsiye üzerine keşfettik bugün de direksiyon sınavını başarıyla verip ehliyetimizi almaya hak kazandık direksiyon hocamız Leyla hanım a çok teşekkür ediyorum gerek anlayışı gerek eğitimi alakası ilgisi 18 yaşındaki …'
+  },
+  {
+    name: 'Hacer Bal',
+    date: '3 ay önce',
+    text: 'Özeni ilgisi sabiri ve güzel kalbi icin hocam RÜMEYSA HANIM ve MEHMET BEY çok teşekkür ederim bütün ekibiyle aile sıcaklığıyla özenli ilgileriyle iyiki AYAŞ SÜRÜCÜ KURSU'
+  },
+  {
+    name: 'Kübra Başaran',
+    date: '4 ay önce',
+    text: 'Benim hocam rümeysa hocaydı dersler çok keyifli geçti gerçekten çok ilgili çok tatlı birisi onun sabrı ve anlatımı sayesinde tek seferde geçtim.İyi ki burayı tercih etmişim🙂 …'
+  },
+  {
+    name: 'Aysima Sertçelik',
+    date: '4 ay önce',
+    text: 'ilgili ve guzel bi surucu kursu hocam leyla hocaydı inanilmaz iyi anlatiyor ve gosteriyor aynı zamanda stres yonetimimde de çok yardımcı oldu çok tesekkur ediyorum leyla hocama'
+  },
+  {
+    name: 'Knv Monster',
+    date: '4 ay önce',
+    text: 'Mükemmel'
+  },
+  {
+    name: 'Sukeyna Yiğit',
+    date: '4 ay önce',
+    text: 'Şimdi ehliyet sınavımdan çıktım bütün hocalarıma ve özellikle leyla hocama çok teşekkür ederim bana çok yardımcı oldular gerek güzel yüzleri ile gerek verdiği eğitimler ile hiçbir sekilde azarlamadan hatalarımda düzgün bir şekilde uyarıp …'
+  },
+  {
+    name: 'Zerda Ekinci',
+    date: '4 ay önce',
+    text: 'Leyla hoca bir tane o kadar memnun kaldım ki herkese tavsiye ederim tek geçerim ❤️❤️❤️'
+  },
+  {
+    name: 'Saime Özer',
+    date: '5 ay önce',
+    text: 'Çookkk memnunn kaldıkk teşekürr ederizz herkesee tavsiye ederizzz'
+  },
+  {
+    name: 'Ahmet Efe GÜLDOĞAN',
+    date: '5 ay önce',
+    text: 'Çok iyi bir sürücü kursu. Öğretmenler çok iyi. Ehliyeti tek seferde aldım. Emeği geçen herkesten teşekkür ederim.'
   },
   {
     name: 'Ülviye AKDOĞAN',
-    date: '3 ay önce',
+    date: '5 ay önce',
     text: 'Başta Murat bey Mehmet bey olmak üzere Ayaş sürücü kursu ekibine gösterdikleri ilgi alaka ve hoşgörü den dolayı teşekkür ederim. Bu süreçte üzerimde emeği olan kıymetli Leyla hocama çok teşekkür ederim. Sabırla, anlayışla ve samimi olmasıyla çok destekledi her detayı öğretti.'
   },
   {
-    name: 'Nuray Erevik',
-    date: '3 ay önce düzenlendi',
-    text: 'Gerçekten çok ilgililer. Bütün hocaları çok cana yakın ve yardımcı oluyorlar. Leyla hocama çok teşekkür ederim. Araba kullanmayı sevdiren kadın. Tekte ehliyetimi aldım. Canım hocam. Gerçekten eğitim almak isteyen Leyla hocam ve ayaş sürücü kursuna gitmeli.'
-  },
-  {
     name: 'Didem Koca',
-    date: '3 ay önce',
+    date: '5 ay önce',
     text: 'Çok heyecanla ve stresle gittiğim derste Zeynep hocamin anlayışı ve sabrı sayesinde cok guzel bir şekilde eğitimimi tamamlayıp sınavı tekte geçtim. Zeynep hocama ve diğer ilgili öğretmenlere teşekkür edip herkese kesinlikle bu kursu öneriyorum😊👏 …'
   },
   {
+    name: 'Sinem TİMURTAŞ',
+    date: '5 ay önce',
+    text: 'Direksiyon derslerim Zeynep Hoca ile çok rahat geçti. Sabırlı ve motive edici anlatımıyla kendime güvenmemi sağladı. Kurs sürecinden genel olarak memnun kaldım, emeği geçen herkese teşekkür ederimm. İyi ki Ayaş Sürücü Kurusu, İyiki Zeynep Hocam🤍 …'
+  },
+  {
+    name: 'Nuray Erevik',
+    date: '5 ay önce düzenlendi',
+    text: 'Gerçekten çok ilgililer. Bütün hocaları çok cana yakın ve yardımcı oluyorlar. Leyla hocama çok teşekkür ederim. Araba kullanmayı sevdiren kadın. Tekte ehliyetimi aldım. Canım hocam. Gerçekten eğitim almak isteyen Leyla hocam ve ayaş sürücü kursuna gitmeli.'
+  },
+  {
+    name: 'Cemile Gul',
+    date: '5 ay önce',
+    text: 'Ayaş sürücü kursuna ve özellikle de Leyla hocama emeğinden,sabrından dolayı çok teşekkür ederim.'
+  },
+  {
     name: 'İbrahim Başkıran',
-    date: '3 ay önce',
+    date: '5 ay önce',
     text: 'Direksiyon eğitimim boyunca bana destek olan leyla hocama çok teşekkür ederim.Sabrı güler yüzlülüğü sayesinde başarıyla sınavdan geçtim gönül rahatlığıyla tercih edebiliceğiniz bir sürücü kursu.'
   },
   {
-    name: 'Kezban Can',
-    date: '3 ay önce',
-    text: 'Bugün tek seferde ehliyetimi aldım. Zeynep hocama emeklerinden güler yüzünden dolayı teşekkür ederim.Ayaş sürücü kursuna\'da her koşulda yardımcı olduğu için teşekkür ederim.'
+    name: 'yorgunsavasci',
+    date: '5 ay önce',
+    text: 'Başta Leyla hocam olmak üzere Ayaş sürücü kursunu herkese tavsiye ediyorum Leyla hocam adaylara karşı çok nazik sevecen ve çok iyi bir eğitmen tanıdığım için çok şanslıyım Melek Kargın'
   },
   {
     name: 'Hafize Koca',
-    date: '3 ay önce',
+    date: '5 ay önce',
     text: 'Öncelikle ayaş sürücü kursuna çok ama çok teşekkür ederim emeklerine sağlık bir kurs değil aile gibiler dosya yakarak başka bir kurstan geldim kötü bir deneyim geçirdim Rümeysa 💜hocam sayesinde hepsini silip tekrar dan yeni bir eğitimle …'
+  },
+  {
+    name: 'Gamze Avci',
+    date: '5 ay önce',
+    text: 'Ayaş sürücü kursundan ehliyet aldım direksiyon derslerimi Zeynep hocadan aldım sayesinde ilk seferde geçtim emekleri için teşekkür ederim kendisine'
+  },
+  {
+    name: 'Kezban Can',
+    date: '5 ay önce',
+    text: 'Bugün tek seferde ehliyetimi aldım. Zeynep hocama emeklerinden güler yüzünden dolayı teşekkür ederim.Ayaş sürücü kursuna\'da her koşulda yardımcı olduğu için teşekkür ederim.'
   },
   {
     name: 'Kübra Baysal',
@@ -93,11 +313,6 @@ const googleReviews: Review[] = [
     text: 'Ehliyet sürecim boyunca her zaman destek olan tüm hocalarıma çok teşekkür ederim. Özellikle Zeynep hocam, sabrınız ve motive edici tavrınız sayesinde özgüvenle direksiyon başına geçtim. İyi ki bu kursu tercih etmişim.'
   },
   {
-    name: 'yorgunsavasci',
-    date: '3 ay önce',
-    text: 'Başta Leyla hocam olmak üzere Ayaş sürücü kursunu herkese tavsiye ediyorum Leyla hocam adaylara karşı çok nazik sevecen ve çok iyi bir eğitmen tanıdığım için çok şanslıyım Melek Kargın'
-  },
-  {
     name: 'Fatmanur Altunsoy',
     date: '3 ay önce',
     text: 'Ayaş sürücü kursundan memnun kaldim sevgili Rümeysa hocam emeginiz icin tesekkür ederim gerek ders anlatmasi gerek stresimi almasiyla müthis dersler gecirdik birlikte sabri ve anlayisi icin tesekkürler'
@@ -116,11 +331,6 @@ const googleReviews: Review[] = [
     name: 'kübra Aktepe',
     date: '6 ay önce',
     text: 'Ayaş Sürücü kursuna teşekkür ederim. Çok güzel bir eğitim aldım. Güler yüzlü eğitmenleri sayesinde eğitimlerimiz güzel geçti. Sinavida başarıyla geçtim. Zeynep hocama da ayriyetten teşekkür ederim.💐 …'
-  },
-  {
-    name: 'Gamze Avci',
-    date: '3 ay önce',
-    text: 'Ayaş sürücü kursundan ehliyet aldım direksiyon derslerimi Zeynep hocadan aldım sayesinde ilk seferde geçtim emekleri için teşekkür ederim kendisine'
   },
   {
     name: 'Medine Kara',
@@ -151,11 +361,6 @@ const googleReviews: Review[] = [
     name: 'Ebubekir Gulum',
     date: '8 ay önce',
     text: 'Sadece sürüş eğitimi değil dostluk, yardımseverlik ve hoşgörünün hakim olduğu Ankara’nın en iyi kurslarından birisi. Eşimin ehliyet almasında sabır ve büyük ilgiyle inanılmaz yardım gördük. …'
-  },
-  {
-    name: 'Ahmet Efe GÜLDOĞAN',
-    date: '3 ay önce',
-    text: 'Çok iyi bir sürücü kursu. Öğretmenler çok iyi. Ehliyeti tek seferde aldım. Emeği geçen herkesten teşekkür ederim.'
   },
   {
     name: 'Gülizarr İltr',
@@ -248,7 +453,7 @@ export default function GoogleReviews() {
 
                   <div className="mb-3 text-base tracking-[2px] text-[#fbbc05]" aria-label="5 yıldız">★★★★★</div>
                   <p className="line-clamp-7 flex-1 text-sm leading-6 text-slate-700">{review.text}</p>
-                  
+                  <span className="mt-5 text-sm font-black text-[#1a73e8] transition group-hover:text-navy">Google Maps’te görüntüle</span>
                 </a>
               ))}
             </div>
