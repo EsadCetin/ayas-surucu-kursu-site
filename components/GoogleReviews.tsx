@@ -396,7 +396,7 @@ export default function GoogleReviews() {
             <div>
               <h3 className="text-2xl font-black">Google işletme yorumları</h3>
               <p className="mt-2 text-sm leading-6 text-white/80">
-                Bu bölüm öğrencilerimizin kursumuz hakkında yapmış oldukları değerlendirmeleri gösterir. Yoruma tıkladığınızda Google Maps sayfamız açılır.
+                Bu bölüm öğrencilerimizin kursumuz hakkında yapmış oldukları değerlendirmeleri gösterir.
               </p>
             </div>
             <div className="flex flex-wrap gap-3">
@@ -453,7 +453,7 @@ export default function GoogleReviews() {
 
                   <div className="mb-3 text-base tracking-[2px] text-[#fbbc05]" aria-label="5 yıldız">★★★★★</div>
                   <p className="line-clamp-7 flex-1 text-sm leading-6 text-slate-700">{review.text}</p>
-                  <span className="mt-5 text-sm font-black text-[#1a73e8] transition group-hover:text-navy">Google Maps’te görüntüle</span>
+                  
                 </a>
               ))}
             </div>
