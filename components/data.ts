@@ -38,7 +38,7 @@ export const processSteps = [
 'Kayıt aşamasında izlemeniz gereken süreç hakkında ön bilgilendirme yapılır.',
 'Teorik sınava çalışabilmeniz için kullanacağınız platform bilgisi SMS olarak gönderilir.',
 'Teorik sınava girebilmek için yatırılması gereken 1.250₺ sınav harcıyla ilgili ödeme bilgisi zamanı geldiğinde SMS olarak paylaşılır.',
-'Sınav harcı yatırıldıktan sonra sınav tarihiniz belli olduğunda aynı gün SMS ile sınav tarihi ve saati, WhatsApp üzerinden ise sınav giriş belgesi gönderilir.',
+'Sınav harcı yatırıldıktan sonra sınav tarihiniz belli olmasını bekleyin. Belli olduğu gün SMS ile sınav tarihi ve saati, WhatsApp üzerinden ise sınav giriş belgesi gönderilir.',
 'Teorik sınav sonucunuz başarılı değilse tekrar sınav harcı yatırmanız gerekir. Harç yatırıldıktan sonra yeni sınav tarihiniz belirlenir ve bilgilendirme yapılır.',
 'Teorik sınav sonucunuz başarılıysa direksiyon sınavına girebilmek için yatırılması gereken 2.000₺ direksiyon sınav harcı ödeme bilgisi SMS olarak gönderilir. Yaklaşık bir hafta içinde direksiyon dersleri ve direksiyon sınavı için kursumuz tarafından aranırsınız.',
 'Direksiyon sınavına teorik sınavda başarılı olduktan sonra MEB’in belirlediği tarihte girersiniz. Bu süreçte direksiyon dersleriniz tamamlanmış olur.',
