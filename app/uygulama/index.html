@@ -1,0 +1,65 @@
+
+<!DOCTYPE html>
+<html lang="tr">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Ayaş Sürücü Kursu - Mobil Uygulama</title>
+    <style>
+        body {
+            font-family: Arial, sans-serif;
+            background: #f4f6fa;
+            color: #102343;
+            text-align: center;
+            padding: 50px 20px;
+        }
+        .container {
+            max-width: 400px;
+            margin: auto;
+        }
+        a {
+            display: block;
+            background: #102343;
+            color: white;
+            padding: 18px;
+            margin: 15px 0;
+            border-radius: 12px;
+            text-decoration: none;
+            font-weight: bold;
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <h1>Ayaş Sürücü Kursu</h1>
+        <h2>Mobil Uygulamamız</h2>
+        <p>Uygulamamızı telefonunuza indirin.</p>
+
+        <a id="android" href="https://play.google.com/store/apps/details?id=com.cizgisoft.ayas&gl=TR">
+            Google Play'den İndir
+        </a>
+
+        <a id="ios" href="https://apps.apple.com/tr/app/aya%C5%9F-s%C3%BCr%C3%BCc%C3%BC-kursu/id6830717505?l=tr">
+            App Store'dan İndir
+        </a>
+    </div>
+
+    <script>
+        const ua = navigator.userAgent;
+        const isAndroid = /android/i.test(ua);
+        const isIOS = /iPad|iPhone|iPod/i.test(ua) ||
+            (navigator.platform === "MacIntel" &&
+             navigator.maxTouchPoints > 1);
+
+        if (isAndroid) {
+            window.location.replace(
+                document.getElementById("android").href
+            );
+        } else if (isIOS) {
+            window.location.replace(
+                document.getElementById("ios").href
+            );
+        }
+    </script>
+</body>
+</html>
