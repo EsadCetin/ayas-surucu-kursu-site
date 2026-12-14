@@ -1,6 +1,6 @@
-
 "use client";
 
+import PageHero from "@/components/PageHero";
 import { useEffect } from "react";
 
 const androidUrl =
@@ -17,37 +17,39 @@ export default function UygulamaPage() {
       window.location.replace(androidUrl);
     } else if (
       /iPhone|iPad|iPod/i.test(ua) ||
-      (navigator.platform === "MacIntel" &&
-        navigator.maxTouchPoints > 1)
+      (navigator.platform === "MacIntel" && navigator.maxTouchPoints > 1)
     ) {
       window.location.replace(iosUrl);
     }
   }, []);
 
   return (
-    <main className="min-h-screen flex flex-col items-center justify-center bg-slate-50 px-6 text-center">
-      <h1 className="text-3xl font-bold text-slate-900">
-        Ayaş Sürücü Kursu
-      </h1>
-
-      <p className="mt-3 mb-8 text-slate-600">
-        Mobil uygulamamızı hemen indirin.
-      </p>
-
-      <div className="w-full max-w-xs space-y-4">
-        <a
-          href={androidUrl}
-          className="block rounded-xl bg-slate-900 p-4 font-semibold text-white"
-        >
-          Google Play'den İndir
-        </a>
-
-        <a
-          href={iosUrl}
-          className="block rounded-xl bg-slate-900 p-4 font-semibold text-white"
-        >
-          App Store'dan İndir
-        </a>
+    <main>
+      <PageHero
+        eyebrow="Öğrenci rehberi"
+        title="E-sınav uygulaması"
+        subtitle="Telefonunuzla QR kodu okutun veya uygulama mağazanızı seçin."
+      />
+      <div className="wrap stores">
+        {[
+          [iosUrl, "ios", "iPhone ve iPad", "App Store"],
+          [androidUrl, "android", "Android", "Google Play"],
+        ].map(([url, name, title, store]) => (
+          <a key={name} href={url}>
+            <b>{title}</b>
+            <img
+              src={
+                name === "ios"
+                  ? "/images/exam-ios.png"
+                  : "/images/exam-android.png"
+              }
+              width="178"
+              height="178"
+              alt={store + " QR kodu"}
+            />
+            <span className="action primary">{store} ↗</span>
+          </a>
+        ))}
       </div>
     </main>
   );

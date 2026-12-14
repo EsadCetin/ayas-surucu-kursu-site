@@ -1,4 +1,54 @@
-import PageHero from '@/components/PageHero';
-import { processSteps } from '@/components/data';
-export const metadata={title:'Bilgilendirme'};
-export default function Page(){return <main><PageHero title="Ehliyet Alma Süreci" subtitle="Kayıttan sertifika aşamasına kadar izlemeniz gereken süreç."/><section className="section bg-slate-50"><div className="mx-auto max-w-5xl px-4"><div className="space-y-4">{processSteps.map((s,i)=><div key={i} className="rounded-3xl border border-slate-200 bg-white p-6 shadow-sm transition hover:-translate-y-1 hover:shadow-lg"><div className="flex gap-4"><span className="mt-2 h-3 w-3 shrink-0 rounded-full bg-gold"/><p className="leading-8 text-slate-700">{s}</p></div></div>)}</div></div></section></main>}
+import PageHero from "@/components/PageHero";
+import { Term } from "@/components/Mobile";
+import { processSteps } from "@/components/data";
+import Enquiry from "@/components/Enquiry";
+import Link from "next/link";
+import { ArrowUpRight } from "lucide-react";
+export const metadata = { title: "Kayıt Rehberi" };
+const steps = [
+  ["Kursa kayıt", 0, 3, "Kursları karşılaştır", "/ehliyet-kurslari"],
+  ["Teori ve e-sınav", 3, 7, "E-sınav uygulaması", "/uygulama"],
+  [
+    "Direksiyon eğitimi",
+    7,
+    12,
+    "Ders videolarını izle",
+    "/direksiyon-dersleri",
+  ],
+  ["Sınav ve sertifika", 12, 15, "Sık sorulan sorular", "/sss"],
+] as const;
+export default function Page() {
+  return (
+    <main>
+      <PageHero
+        title="Kayıt rehberi"
+        eyebrow="Öğrenci rehberi"
+        subtitle="İlk başvurudan sertifikaya kadar dört adım."
+      />
+      <div className="wrap reading">
+        <Term inline />
+        <div className="roadmap">
+          {steps.map(([title, a, b, text, url], i) => (
+            <details key={title} open={i === 0}>
+              <summary>
+                <i>0{i + 1}</i>
+                {title}
+                <span>+</span>
+              </summary>
+              <div>
+                {processSteps.slice(a, b).map((s) => (
+                  <p key={s}>{s}</p>
+                ))}
+                <Link className="plain" href={url}>
+                  {text}
+                  <ArrowUpRight size={16} />
+                </Link>
+              </div>
+            </details>
+          ))}
+        </div>
+        <Enquiry />
+      </div>
+    </main>
+  );
+}

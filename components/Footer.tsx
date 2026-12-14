@@ -1,6 +1,53 @@
-import Image from 'next/image';
-import Link from 'next/link';
-import { nav, site } from './data';
-import LogoMark from './LogoMark';
-
-export default function Footer(){return <footer className="bg-[#06111f] text-white"><div className="mx-auto grid max-w-7xl gap-10 px-4 py-14 md:grid-cols-[1.3fr_.9fr_.9fr]"><div><p className=" max-w-md text-white/70">1999 yılından bu yana Ankara'nın Ayaş ilçesinde güvenli, etik ve takip edilebilir sürücü eğitimi sunuyoruz.</p></div><div><h3 className="mb-4 font-bold text-gold2">Diğer Sayfalar</h3>{nav.slice(0,6).map(([t,h])=><Link className="block py-1.5 text-white/70 hover:text-gold2" key={h} href={h}>{t}</Link>)}<Link className="block py-1.5 text-white/70 hover:text-gold2" href="/gizlilik-politikasi">Gizlilik Politikası</Link></div><div><h3 className="mb-4 font-bold text-gold2">İletişim</h3><p className="text-white/75">{site.address}</p><a className="mt-2 block text-white/90" href={site.phonePrimaryHref}>{site.phonePrimary}</a><a className="block text-white/90" href={site.phoneSecondaryHref}>{site.phoneSecondary}</a><a className="mt-4 inline-flex items-center gap-2 rounded-full bg-[#25D366] px-5 py-3 font-bold text-white" href={site.whatsapp}><Image src="/icons/whatsapp.png" alt="WhatsApp" width={24} height={24} className="h-6 w-6" /> WhatsApp</a></div></div><div className="border-t border-white/10 py-5 text-center text-sm text-white/50">© {new Date().getFullYear()} Ayaş Sürücü Kursu. Tüm hakları saklıdır.</div></footer>}
+import Link from "next/link";
+import LogoMark from "./LogoMark";
+import { site } from "./data";
+import { ArrowUp, ArrowUpRight } from "lucide-react";
+export default function Footer() {
+  return (
+    <footer className="foot">
+      <div className="wrap">
+        <div className="foot-head">
+          <LogoMark />
+          <a
+            className="top-link"
+            aria-label="Sayfa başına dön"
+            href="#baslangic"
+          >
+            <ArrowUp size={19} />
+          </a>
+        </div>
+        <div className="foot-body">
+          <nav>
+            <b>Kursumuz</b>
+            <Link href="/hakkimizda">Hakkımızda</Link>
+            <Link href="/ehliyet-kurslari">Ehliyet kursları</Link>
+            <Link href="/yorumlar">Yorumlar</Link>
+            <Link href="/iletisim">İletişim ve ulaşım</Link>
+          </nav>
+          <nav>
+            <b>Öğrenci rehberi</b>
+            <Link href="/bilgilendirme">Kayıt süreci</Link>
+            <Link href="/direksiyon-dersleri">Direksiyon dersleri</Link>
+            <Link href="/uygulama">E-sınav uygulaması</Link>
+            <Link href="/sss">Sık sorulan sorular</Link>
+          </nav>
+          <nav>
+            <b>Ayaş, Ankara</b>
+            <a href={site.maps} target="_blank" rel="noreferrer">
+              {site.address}
+            </a>
+            <a href={site.phonePrimaryHref}>{site.phonePrimary}</a>
+            <a href={site.phoneSecondaryHref}>{site.phoneSecondary}</a>
+            <a href={site.studentPanel}>
+              Öğrenci paneli <ArrowUpRight size={14} />
+            </a>
+          </nav>
+        </div>
+        <div className="fine">
+          <span>© Ayaş Sürücü Kursu</span>
+          <Link href="/gizlilik-politikasi">Gizlilik politikası</Link>
+        </div>
+      </div>
+    </footer>
+  );
+}

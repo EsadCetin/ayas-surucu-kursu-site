@@ -1,4 +1,38 @@
-import PageHero from '@/components/PageHero';
-import Image from 'next/image';
-export const metadata={title:'Hakkımızda'};
-export default function Page(){return <main><PageHero title="Hakkımızda" subtitle="25 yılı aşan tecrübe, kurumsal eğitim anlayışı."/><section className="section bg-white"><div className="mx-auto grid max-w-7xl gap-10 px-4 lg:grid-cols-[1fr_.9fr] lg:items-stretch"><div className="rounded-3xl border bg-white p-7 shadow-premium md:p-9"><p className="text-lg leading-9 text-slate-700">Ayaş Sürücü Kursu, 1999 yılında Ankara’nın Ayaş ilçesinde kurulmuş; güvenli, etik ve kaliteli sürüş eğitimini merkeze alan köklü bir eğitim kurumudur. Kurulduğumuz günden bu yana sürücü adaylarının yalnızca sınavı geçmesini değil, trafikte bilinçli, dikkatli ve sorumluluk sahibi bireyler olarak yer almasını hedefliyoruz.</p><p className="mt-5 text-lg leading-9 text-slate-700">Vizyonumuz, her adayın güvenli bir sürücü olarak yola çıkmasını sağlamak; misyonumuz ise güler yüzlü, planlı ve takip edilebilir bir eğitim süreciyle adaylara gerekli bilgi, beceri ve özgüveni kazandırmaktır. Eğitim programlarımız deneyimli eğitmenlerimiz tarafından adayın seviyesine göre yürütülür; teorik bilgilendirme, direksiyon pratiği, sınav parkuru hazırlığı ve süreç takibi birlikte ele alınır.</p><p className="mt-5 text-lg leading-9 text-slate-700">Şeffaf bilgilendirme anlayışımız, esnek ders planlamamız ve güvenli eğitim yaklaşımımızla Ayaş’ta sürücü adaylarının yanında olmaya devam ediyoruz. Siz de güvenli bir sürüş deneyimi için Ayaş Sürücü Kursu’nu tercih edebilirsiniz.</p><div className="mt-8 grid gap-4 sm:grid-cols-3"><div className="rounded-2xl bg-slate-50 p-5"><b className="text-2xl text-navy">1999</b><p className="mt-1 text-sm text-slate-600">Kuruluş yılı</p></div><div className="rounded-2xl bg-slate-50 p-5"><b className="text-2xl text-navy">25+</b><p className="mt-1 text-sm text-slate-600">Yılı aşan tecrübe</p></div><div className="rounded-2xl bg-slate-50 p-5"><b className="text-2xl text-navy">15 Bin+</b><p className="mt-1 text-sm text-slate-600">Binlerce memnun öğrenci.</p></div></div></div><div className="relative min-h-[420px] overflow-hidden rounded-3xl shadow-premium lg:h-full"><Image src="/images/ayas-city.png" alt="Ayaş şehir görünümü" fill className="object-cover"/><div className="absolute inset-0 bg-gradient-to-b from-navy/75 via-navy/25 to-transparent"/><div className="absolute left-6 right-6 top-6 text-white"><p className="text-sm font-bold uppercase tracking-widest text-gold2">Ankara / Ayaş</p><h2 className="mt-2 text-3xl font-black">25 yılı aşan tecrübe, kurumsal eğitim anlayışı.</h2></div></div></div></section></main>}
+import PageHero from "@/components/PageHero";
+import Link from "next/link";
+import { ArrowRight } from "lucide-react";
+import Visit from "@/components/Visit";
+export const metadata = { title: "Hakkımızda" };
+export default function Page() {
+  return (
+    <main>
+      <PageHero title="1999’dan beri Ayaş’ta" eyebrow="Hakkımızda" />
+      <div className="wrap story">
+        <img src="/images/ayas-city.webp" alt="Ayaş manzarası" />
+        <article>
+          <span className="tag">AYAŞ SÜRÜCÜ KURSU</span>
+          <h2>
+            İlk dersten <em>trafiğe.</em>
+          </h2>
+          <p>
+            1999’da Ankara’nın Ayaş ilçesinde eğitime başladık. Bugün otomobil
+            ve motosiklet adaylarıyla aynı yollarda çalışıyoruz.
+          </p>
+          <p>
+            İlk dersinizde seviyenizi birlikte değerlendiriyoruz. Kalkış, duruş
+            ve manevralardan başlayarak kavşaklara, trafik akışına ve sınav
+            parkuruna geçiyoruz.
+          </p>
+          <p>
+            Dersleri müsait olduğunuz saatlere göre planlıyor, sınav
+            tarihlerinizi ve bir sonraki adımı sizinle paylaşıyoruz.
+          </p>
+          <Link className="plain" href="/ehliyet-kurslari">
+            Eğitimleri inceleyin <ArrowRight size={17} />
+          </Link>
+        </article>
+      </div>
+      <Visit />
+    </main>
+  );
+}

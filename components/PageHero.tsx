@@ -1,20 +1,27 @@
-type PageHeroProps = {
-  eyebrow?: string;
+import Link from "next/link";
+import { ChevronRight } from "lucide-react";
+export default function PageHero({
+  title,
+  subtitle,
+  eyebrow = "Kursumuz",
+}: {
   title: string;
   subtitle?: string;
-  text?: string;
-};
-
-export default function PageHero({ eyebrow = 'Ayaş Sürücü Kursu', title, subtitle, text }: PageHeroProps) {
-  const description = subtitle ?? text ?? '';
-
+  eyebrow?: string;
+}) {
+  const words = title.split(" ");
+  const end = words.pop();
   return (
-    <section className="hero-mini pt-32">
-      <div className="mx-auto max-w-7xl px-4 py-16">
-        <p className="eyebrow">{eyebrow}</p>
-        <h1 className="max-w-3xl text-4xl font-black tracking-tight text-white md:text-6xl">{title}</h1>
-        {description ? <p className="mt-5 max-w-2xl text-lg text-white/75">{description}</p> : null}
+    <header className="page-heading wrap">
+      <div className="trail">
+        <Link href="/">Ana sayfa</Link>
+        <ChevronRight size={13} />
+        {eyebrow}
       </div>
-    </section>
+      <h1>
+        {words.join(" ")} <em>{end}</em>
+      </h1>
+      {subtitle && <p>{subtitle}</p>}
+    </header>
   );
 }

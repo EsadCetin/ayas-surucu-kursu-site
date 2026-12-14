@@ -1,36 +1,150 @@
-'use client';
-
-import Image from 'next/image';
-import Link from 'next/link';
-import { usePathname } from 'next/navigation';
-import { nav, site } from './data';
-import { useState } from 'react';
-import LogoMark from './LogoMark';
-
-function PhoneIcon(){return <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2.2" strokeLinecap="round" strokeLinejoin="round"><path d="M22 16.92v3a2 2 0 0 1-2.18 2 19.8 19.8 0 0 1-8.63-3.07A19.5 19.5 0 0 1 5.15 12.8 19.8 19.8 0 0 1 2.08 4.18 2 2 0 0 1 4.06 2h3a2 2 0 0 1 2 1.72c.12.9.33 1.77.62 2.6a2 2 0 0 1-.45 2.11L8 9.66a16 16 0 0 0 6.34 6.34l1.23-1.23a2 2 0 0 1 2.11-.45c.83.29 1.7.5 2.6.62A2 2 0 0 1 22 16.92Z"/></svg>}
-function MenuIcon({open}:{open:boolean}){return open?<svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2.4" strokeLinecap="round"><path d="M18 6 6 18M6 6l12 12"/></svg>:<svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2.4" strokeLinecap="round"><path d="M4 7h16M4 12h16M4 17h16"/></svg>}
-export default function Header(){
-  const [open,setOpen]=useState(false);
-  const pathname = usePathname();
-  const isActive = (href:string) => href === '/' ? pathname === '/' : pathname === href || pathname.startsWith(`${href}/`);
-  return <header className="fixed top-0 z-50 w-full border-b border-gold/70 bg-[#061724]/96 shadow-[0_10px_30px_rgba(0,0,0,.25)] backdrop-blur-xl">
-    <div className="mx-auto flex h-[78px] max-w-[1600px] items-center justify-between px-4 xl:px-10">
-      <LogoMark />
-      <nav className="hidden items-center gap-7 text-[15px] font-extrabold text-white lg:flex">
-        {nav.map(([t,h])=>{
-          const active = isActive(h);
-          return <Link key={h} href={h} className={`navlink ${active ? 'navlink-active text-gold2' : 'text-white hover:text-gold2'} transition`}>{t}</Link>
-        })}
-      </nav>
-      <div className="hidden items-center gap-4 lg:flex">
-        <a href={site.phonePrimaryHref} className="inline-flex items-center gap-2 rounded-full border border-gold/70 px-5 py-3 text-[15px] font-black text-white transition hover:bg-gold hover:text-navy"><PhoneIcon /> {site.phonePrimary}</a>
-        <a href={site.phoneSecondaryHref} className="inline-flex items-center gap-2 text-[15px] font-black text-white transition hover:text-gold2"><PhoneIcon /> {site.phoneSecondary}</a>
-        <a href={site.whatsapp} className="grid h-12 w-12 place-items-center rounded-full shadow-lg transition hover:scale-105" aria-label="WhatsApp">
-          <Image src="/icons/whatsapp.png" alt="WhatsApp" width={48} height={48} className="h-full w-full object-contain" />
-        </a>
+"use client";
+import { openPanel } from "./openPanel";
+import Link from "next/link";
+import { usePathname } from "next/navigation";
+import { useEffect, useRef, useState } from "react";
+import {
+  ArrowUpRight,
+  ChevronRight,
+  GraduationCap,
+  X,
+  MapPin,
+  MessagesSquare,
+  BookOpen,
+  Route,
+  FileCheck2,
+  Info,
+  HelpCircle,
+  Layers,
+  House,
+} from "lucide-react";
+import { site } from "./data";
+import LogoMark from "./LogoMark";
+const links = [
+  ["Ana sayfa", "/", House],
+  ["Tüm kurslar", "/ehliyet-kurslari", Layers],
+  ["Direksiyon dersleri", "/direksiyon-dersleri", Route],
+  ["Kayıt rehberi", "/bilgilendirme", FileCheck2],
+  ["E-sınav uygulaması", "/uygulama", BookOpen],
+  ["Sık sorulan sorular", "/sss", HelpCircle],
+  ["Hakkımızda", "/hakkimizda", Info],
+  ["Yorumlar", "/yorumlar", MessagesSquare],
+  ["İletişim ve ulaşım", "/iletisim", MapPin],
+] as const;
+export default function Header() {
+  const ref = useRef<HTMLDialogElement>(null);
+  const path = usePathname();
+  const [open, setOpen] = useState(false);
+  const close = () => ref.current?.close();
+  useEffect(close, [path]);
+  return (
+    <header className="ayas-top">
+      <div className="wrap header-line">
+        <LogoMark />
+        <nav className="desktop-links" aria-label="Ana menü">
+          {[1, 2, 3, 7, 8].map((i) => (
+            <Link
+              key={i}
+              href={links[i][1]}
+              aria-current={path === links[i][1] ? "page" : undefined}
+            >
+              {i === 1 ? "Kurslar" : i === 8 ? "İletişim" : links[i][0]}
+            </Link>
+          ))}
+        </nav>
+        <div className="top-actions">
+          <a className="student" href={site.studentPanel}>
+            <GraduationCap size={19} />
+            Öğrenci paneli
+          </a>
+          <button
+            className="nav-trigger"
+            aria-label="Menüyü aç"
+            aria-controls="site-menu"
+            aria-expanded={open}
+            onClick={() => {
+              openPanel(ref.current);
+              setOpen(true);
+            }}
+          >
+            <svg
+              width="22"
+              height="22"
+              viewBox="0 0 22 22"
+              fill="none"
+              stroke="currentColor"
+              strokeWidth="2"
+              strokeLinecap="round"
+            >
+              <path d="M2 7h18M7 15h13" />
+            </svg>
+          </button>
+        </div>
       </div>
-      <button onClick={()=>setOpen(!open)} className="rounded-xl border border-white/20 p-3 text-white lg:hidden" aria-label="Menü"><MenuIcon open={open}/></button>
-    </div>
-    {open&&<div className="border-t border-white/10 bg-navy px-5 py-5 lg:hidden">{nav.map(([t,h])=>{const active=isActive(h);return <Link key={h} onClick={()=>setOpen(false)} href={h} className={`block rounded-lg px-3 py-3 font-semibold ${active?'bg-white/10 text-gold2':'text-white hover:bg-white/10'}`}>{t}</Link>})}<div className="mt-3 flex gap-2"><a href={site.phonePrimaryHref} className="btn-gold flex-1 text-center">Ara</a><a href={site.whatsapp} className="btn-dark flex-1 text-center">WhatsApp</a></div></div>}
-  </header>
+      <dialog
+        className="directory"
+        id="site-menu"
+        ref={ref}
+        aria-label="Site menüsü"
+        onClose={() => setOpen(false)}
+        onClick={(e) => {
+          if (e.target === ref.current || (e.target as Element).closest("a"))
+            close();
+        }}
+      >
+        <div className="directory-body">
+          <div className="drawer-top">
+            <LogoMark />
+            <button
+              className="nav-trigger"
+              aria-label="Menüyü kapat"
+              onClick={close}
+            >
+              <X size={22} />
+            </button>
+          </div>
+          <nav aria-label="Tüm sayfalar">
+            <div className="nav-photos">
+              {["Otomobil", "Motosiklet"].map((name, i) => (
+                <Link
+                  key={i}
+                  href={i ? "/motosiklet-ehliyeti" : "/otomobil-ehliyeti"}
+                >
+                  <div className={"crop " + (i ? "motor" : "")}>
+                    <img
+                      src={
+                        i ? "/images/ayas-gun.webp" : "/images/ayas-clio.webp"
+                      }
+                      alt=""
+                    />
+                  </div>
+                  <b>
+                    {name}
+                    <ArrowUpRight size={16} />
+                  </b>
+                </Link>
+              ))}
+            </div>
+            {links.map(([title, url, Icon], i) => (
+              <Link
+                key={url}
+                className={"dir-link " + (i === 2 || i === 6 ? "divide" : "")}
+                aria-current={path === url ? "page" : undefined}
+                href={url}
+              >
+                <Icon size={19} />
+                {title}
+                <ChevronRight size={16} />
+              </Link>
+            ))}
+          </nav>
+          <a className="panel-entry" href={site.studentPanel}>
+            <GraduationCap size={21} />
+            Öğrenci paneli
+            <ArrowUpRight size={18} />
+          </a>
+        </div>
+      </dialog>
+    </header>
+  );
 }

@@ -1,1 +1,1 @@
-import { redirect } from 'next/navigation';export default function Page(){redirect('/bilgilendirme')}
+export { default } from "../uygulama/page";
