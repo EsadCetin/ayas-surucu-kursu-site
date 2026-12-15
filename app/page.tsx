@@ -1,3 +1,4 @@
+import Accordion from "@/components/Accordion";
 import Drive from "@/components/Drive";
 import Visit from "@/components/Visit";
 import Journey from "@/components/Journey";
@@ -10,7 +11,6 @@ import {
   FileCheck2,
   Route,
   Play,
-  Plus,
 } from "lucide-react";
 import GoogleReviews from "@/components/GoogleReviews";
 
@@ -93,17 +93,7 @@ export default function Home() {
               <ArrowRight size={18} />
             </Link>
           </div>
-          <div>
-            {[0, 1, 8, 9].map((i) => (
-              <details key={i}>
-                <summary>
-                  {faq[i].q}
-                  <Plus size={20} />
-                </summary>
-                <p>{faq[i].a}</p>
-              </details>
-            ))}
-          </div>
+          <Accordion groups={[{ title: "", rows: [0, 1, 8, 9].map(i => faq[i]) }]} />
         </div>
       </section>
       <Visit />

@@ -13,6 +13,17 @@ import "@fontsource-variable/manrope";
 
 import "./sabah.css";
 import "./site.css";
+import "./theme.css";
+
+// Set the theme before the browser paints, including on hard reloads.
+const initialTheme = `(function(){
+  var saved;
+  try { saved = localStorage.getItem("ayas-theme"); } catch (_) {}
+  document.documentElement.dataset.theme =
+    saved === "light" || saved === "dark" ? saved :
+    window.matchMedia("(prefers-color-scheme: dark)").matches ? "dark" : "light";
+})();`;
+
 export const metadata: Metadata = {
   metadataBase: new URL("https://www.ayassurucukursu.com"),
   title: {
@@ -38,7 +49,10 @@ export default function RootLayout({
   children: React.ReactNode;
 }) {
   return (
-    <html lang="tr">
+    <html lang="tr" suppressHydrationWarning>
+      <head>
+        <script dangerouslySetInnerHTML={{ __html: initialTheme }} />
+      </head>
       <body id="baslangic">
         <Header />
         {children}

@@ -1,5 +1,6 @@
 "use client";
 
+import { ios, android } from "@/components/storeCodes";
 import PageHero from "@/components/PageHero";
 import { useEffect } from "react";
 
@@ -38,16 +39,12 @@ export default function UygulamaPage() {
           <a key={name} href={url}>
             <b>{title}</b>
             <img
-              src={
-                name === "ios"
-                  ? "/images/exam-ios.png"
-                  : "/images/exam-android.png"
-              }
-              width="178"
-              height="178"
+              src={name === "ios" ? ios : android}
+              width={name === "ios" ? 196 : 180}
+              height={name === "ios" ? 196 : 180}
               alt={store + " QR kodu"}
             />
-            <span className="action primary">{store} ↗</span>
+            <span className="action primary">{store}</span>
           </a>
         ))}
       </div>

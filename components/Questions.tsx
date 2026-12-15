@@ -1,7 +1,8 @@
 "use client";
 import { useState } from "react";
-import { Search, X, Plus } from "lucide-react";
+import { Search, X } from "lucide-react";
 import { faq } from "./data";
+import Accordion from "./Accordion";
 import Link from "next/link";
 const clean = (s: string) =>
   s
@@ -39,23 +40,7 @@ export default function Questions() {
           </button>
         )}
       </div>
-      {results.map(
-        ({ title, rows }) =>
-          rows.length > 0 && (
-            <div className="qgroup" key={title}>
-              <h2>{title}</h2>
-              {rows.map((row) => (
-                <details key={row.q}>
-                  <summary>
-                    {row.q}
-                    <Plus size={20} />
-                  </summary>
-                  <p>{row.a}</p>
-                </details>
-              ))}
-            </div>
-          ),
-      )}
+      <Accordion groups={results} key={clean(q.trim())} />
       {results.every((g) => !g.rows.length) && (
         <p className="empty">
           Bu aramayla eşleşen soru bulamadık. Daha kısa bir ifade deneyin.

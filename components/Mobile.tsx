@@ -86,29 +86,37 @@ export function MobileActions() {
     };
     adjust();
     window.addEventListener("scroll", adjust, { passive: true });
-    const targets = document.querySelectorAll(
-      ".section-head,.journey li,.visit,.media-lead",
-    );
     let io: IntersectionObserver | undefined;
-    if (
-      "IntersectionObserver" in window &&
-      !window.matchMedia("(prefers-reduced-motion: reduce)").matches
-    ) {
-      io = new IntersectionObserver(
-        (entries) =>
-          entries.forEach((entry) => {
-            if (entry.isIntersecting) {
-              entry.target.classList.add("appeared");
-              io?.unobserve(entry.target);
-            }
-          }),
-        { threshold: 0.06 },
-      );
-      targets.forEach((el) => io?.observe(el));
+    if ("IntersectionObserver" in window &&
+        !window.matchMedia("(prefers-reduced-motion: reduce)").matches) {
+      const targets = document.querySelectorAll<HTMLElement>([
+        ".quick a", ".section-head", ".review", ".journey li", ".media-lead",
+        ".split > div:first-child", ".faq-item", ".visit > div", ".foot-body > div",
+        ".catalog", ".course-info", ".roadmap details", ".playlist > button",
+        ".story > img", ".story article section", ".stores a", ".reach > a", ".mapbox",
+      ].join(","));
+      io = new IntersectionObserver((entries, observer) => {
+        let order = 0;
+        for (const entry of entries) {
+          if (!entry.isIntersecting) continue;
+          const el = entry.target as HTMLElement;
+          observer.unobserve(el);
+          el.style.setProperty("--stagger", Math.min(order++, 3) * 65 + "ms");
+          el.classList.replace("reveal-ready", "appeared");
+        }
+      }, { rootMargin: "0px 0px -28px 0px" });
+      // Keep the initial viewport and restored scroll position immediately readable.
+      targets.forEach(el => {
+        if (el.getBoundingClientRect().top >= window.innerHeight) {
+          el.classList.add("reveal-ready");
+          io?.observe(el);
+        }
+      });
     }
     return () => {
       window.removeEventListener("scroll", adjust);
       io?.disconnect();
+      document.querySelectorAll(".reveal-ready").forEach(el => el.classList.remove("reveal-ready"));
     };
   }, [path]);
   return (

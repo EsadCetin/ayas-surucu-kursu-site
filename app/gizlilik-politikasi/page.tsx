@@ -42,6 +42,7 @@ const sections = [
     title: "4. Çerezler ve benzer teknolojiler",
     paragraphs: [
       "Çerezler, tarayıcınıza kaydedilebilen küçük veri dosyalarıdır. İnternet sitesinin teknik işleyişi ve üçüncü taraf içeriklerin sunulması sırasında çerezler ve benzer teknolojiler kullanılabilir. Google Maps ve YouTube gibi gömülü içerikler yüklenirken ilgili sağlayıcılar kendi çerezlerini veya benzer teknolojilerini kullanabilir.",
+      "Aydınlık veya karanlık modu seçtiğinizde bu tercih, sonraki ziyaretlerinizde aynı görünümü sunabilmek için tarayıcınızın yerel depolama alanına kaydedilir. Tercihinizi menüden değiştirebilir veya tarayıcınızdaki site verilerini temizleyerek sıfırlayabilirsiniz.",
       "Tarayıcınızın ayarlarından çerezleri yönetebilir, silebilir veya engelleyebilirsiniz. Bazı çerezleri engellemeniz harita ve video gibi özelliklerin çalışmasını etkileyebilir. Zorunlu olmayan çerezler bakımından gerekli olduğu durumlarda açık rıza alınması gerekir; tarayıcı ayarları tek başına bu yükümlülüğün yerine geçmez.",
     ],
   },

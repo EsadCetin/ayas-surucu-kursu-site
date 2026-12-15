@@ -1,8 +1,9 @@
 "use client";
+import { car, bike } from "./menuImages";
 import { openPanel } from "./openPanel";
 import Link from "next/link";
 import { usePathname } from "next/navigation";
-import { useEffect, useRef, useState } from "react";
+import { useCallback, useEffect, useRef, useState } from "react";
 import {
   ArrowUpRight,
   ChevronRight,
@@ -19,6 +20,7 @@ import {
   House,
 } from "lucide-react";
 import { site } from "./data";
+import ThemePicker from "./ThemePicker";
 import LogoMark from "./LogoMark";
 const links = [
   ["Ana sayfa", "/", House],
@@ -35,8 +37,23 @@ export default function Header() {
   const ref = useRef<HTMLDialogElement>(null);
   const path = usePathname();
   const [open, setOpen] = useState(false);
-  const close = () => ref.current?.close();
-  useEffect(close, [path]);
+  const [closing, setClosing] = useState(false);
+  const close = useCallback(() => {
+    const dialog = ref.current;
+    if (!dialog?.open) return;
+    if (window.matchMedia("(prefers-reduced-motion: reduce)").matches) {
+      dialog.close();
+    } else {
+      setClosing(true);
+    }
+  }, []);
+  useEffect(() => {
+    if (!closing) return;
+    // Also unlock the page if the closing animation is interrupted.
+    const timer = window.setTimeout(() => ref.current?.close(), 320);
+    return () => window.clearTimeout(timer);
+  }, [closing]);
+  useEffect(close, [path, close]);
   return (
     <header className="ayas-top">
       <div className="wrap header-line">
@@ -86,7 +103,19 @@ export default function Header() {
         id="site-menu"
         ref={ref}
         aria-label="Site menüsü"
-        onClose={() => setOpen(false)}
+        data-closing={closing || undefined}
+        onCancel={(event) => {
+          event.preventDefault();
+          close();
+        }}
+        onAnimationEnd={(event) => {
+          if (event.target === ref.current && event.animationName === "drawer-out")
+            ref.current?.close();
+        }}
+        onClose={() => {
+          setClosing(false);
+          setOpen(false);
+        }}
         onClick={(e) => {
           if (e.target === ref.current || (e.target as Element).closest("a"))
             close();
@@ -95,13 +124,16 @@ export default function Header() {
         <div className="directory-body">
           <div className="drawer-top">
             <LogoMark />
-            <button
-              className="nav-trigger"
-              aria-label="Menüyü kapat"
-              onClick={close}
-            >
-              <X size={22} />
-            </button>
+            <div className="drawer-actions">
+              <ThemePicker />
+              <button
+                className="nav-trigger"
+                aria-label="Menüyü kapat"
+                onClick={close}
+              >
+                <X size={22} />
+              </button>
+            </div>
           </div>
           <nav aria-label="Tüm sayfalar">
             <div className="nav-photos">
@@ -110,13 +142,8 @@ export default function Header() {
                   key={i}
                   href={i ? "/motosiklet-ehliyeti" : "/otomobil-ehliyeti"}
                 >
-                  <div className={"crop " + (i ? "motor" : "")}>
-                    <img
-                      src={
-                        i ? "/images/ayas-gun.webp" : "/images/ayas-clio.webp"
-                      }
-                      alt=""
-                    />
+                  <div className="crop">
+                    <img src={i ? bike : car} width="440" height="330" alt="" />
                   </div>
                   <b>
                     {name}
@@ -128,6 +155,7 @@ export default function Header() {
             {links.map(([title, url, Icon], i) => (
               <Link
                 key={url}
+                style={{ animationDelay: (75 + i * 20) + "ms" }}
                 className={"dir-link " + (i === 2 || i === 6 ? "divide" : "")}
                 aria-current={path === url ? "page" : undefined}
                 href={url}
